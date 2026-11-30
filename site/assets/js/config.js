@@ -44,8 +44,8 @@ window.BOOMBAY = {
     tema: "Tema em breve",                     // TODO nome do tema
     chamada: "A maior rave de Minas chega à maioridade.",
     // Data/hora de abertura dos portões (horário de Brasília)
-    data: "2027-04-24T14:00:00-03:00",         // TODO data provisória
-    dataTexto: "24 de abril de 2027",          // TODO
+    data: "2027-04-24T14:00:00-03:00",         // TODO confirmar horário dos portões
+    dataTexto: "24 de abril de 2027",
     horario: "Portões às 14h · encerramento no dia seguinte", // TODO
     local: "Fazenda Vargem dos Coqueiros",
     endereco: "Rua Charneca, 6273 — Charneca, Betim · MG",

@@ -11,6 +11,28 @@
   if (C.evento.ingressos) { hb.href = C.evento.ingressos; hb.target = "_blank"; hb.rel = "noopener"; hb.innerHTML = `${I.ticket}Comprar ingresso`; }
   else { hb.href = "#novidades"; hb.innerHTML = `${I.ticket}Avise-me dos ingressos`; }
 
+  /* ---------------- Data grande do banner: 17 — ABRIL — 2027 ---------------- */
+  if (!isNaN(eventDate)) {
+    const tz = { timeZone: "America/Sao_Paulo" };
+    const parte = (o) => new Intl.DateTimeFormat("pt-BR", { ...tz, ...o }).format(eventDate);
+    $(".hd-d").textContent = parte({ day: "2-digit" });
+    $(".hd-m").textContent = parte({ month: "long" }).toUpperCase();
+    $(".hd-y").textContent = parte({ year: "numeric" });
+    $("#hero-date").setAttribute("aria-label", C.evento.dataTexto);
+    const dia = parte({ weekday: "long" });
+    $("#hero-when").textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + (C.evento.horario ? " · " + C.evento.horario : "");
+  } else $("#hero-date").hidden = true;
+  // garante que a data grande nunca passe da largura da tela (meses têm tamanhos diferentes)
+  function fitDate() {
+    const el = $("#hero-date"); if (el.hidden) return;
+    el.style.fontSize = "";
+    const avail = el.clientWidth;
+    if (avail && el.scrollWidth > avail) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * avail / el.scrollWidth * 0.97) + "px";
+  }
+  fitDate();
+  addEventListener("resize", fitDate);
+  if (document.fonts) document.fonts.ready.then(fitDate);
+
   /* ---------------- Contagem regressiva ---------------- */
   const cd = Object.fromEntries($$("[data-cd]").map((el) => [el.dataset.cd, el]));
   const pad = (n) => String(n).padStart(2, "0");
@@ -32,7 +54,8 @@
       .from(".hero__title .ch", { yPercent: 120, rotate: 12, opacity: 0, duration: 1.4, stagger: .06 }, .2)
       .from(".hero__title .l2 > *", { y: 60, opacity: 0, duration: 1.2, stagger: .12 }, .7)
       .from(".hero__tag > *", { y: 20, opacity: 0, duration: 1, stagger: .08 }, .9)
-      .from(".hero__info > *, .hero__actions > *", { y: 30, opacity: 0, duration: 1, stagger: .07 }, 1)
+      .from(".hero__date .hd-d, .hero__date .hd-my", { y: 50, opacity: 0, duration: 1.2, stagger: .1 }, .8)
+      .from(".hero__info > *, .hero__actions", { y: 30, opacity: 0, duration: 1, stagger: .07 }, 1)
       .from(".countdown > div", { y: 40, opacity: 0, duration: 1, stagger: .08 }, 1.1);
 
     // Ao rolar: a foto aproxima, o título abre e o conteúdo sobe
@@ -73,6 +96,7 @@
   $$("[data-open-tab]").forEach((a) => a.addEventListener("click", () => openTab(a.dataset.openTab)));
 
   function onPanel(name) {
+    if (name === "lineup") requestAnimationFrame(fitArtists);
     if (name === "info" && !opened.has("info")) {
       $("#map").innerHTML = `<iframe loading="lazy" title="Mapa: ${esc(C.evento.local)}" src="https://www.google.com/maps?q=${encodeURIComponent(C.evento.mapaBusca)}&output=embed"></iframe>`;
     }
@@ -88,6 +112,18 @@
   lu.innerHTML = rows.map((r) => `<div class="lineup__row lineup__row--${r[0].destaque}">${r.map((a) =>
     `<span class="artist" ${a.foto ? `data-foto="${esc(a.foto)}"` : ""}>${esc(a.nome)}${a.pais ? `<sup>${esc(a.pais)}</sup>` : ""}</span>`).join("")}</div>`).join("")
     + `<p class="lineup__note">Lineup sujeito a alterações. Novos artistas serão anunciados no <a href="${C.contato.instagram}" target="_blank" rel="noopener" style="color:var(--gold)">@boombaybrasil</a>.</p>`;
+  // nomes longos encolhem só o necessário para caber na largura (importante no celular)
+  function fitArtists() {
+    const max = lu.clientWidth;
+    $$(".artist", lu).forEach((a) => {
+      a.style.fontSize = "";
+      const w = a.scrollWidth;
+      if (max && w > max) a.style.fontSize = (max / w * 0.97).toFixed(3) + "em";
+    });
+  }
+  fitArtists();
+  addEventListener("resize", fitArtists);
+  if (document.fonts) document.fonts.ready.then(fitArtists);
   if (!C.lineup.anunciado) {
     lu.classList.add("is-locked");
     lu.insertAdjacentHTML("beforeend", `<div class="lineup__lock"><span class="eyebrow" style="justify-content:center">Em breve</span><p class="h-md">Revelação do <span class="grad-text">lineup</span></p><a class="btn btn--grad" href="#novidades" style="justify-self:center">Quero ser avisado</a></div>`);

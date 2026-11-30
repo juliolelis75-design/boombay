@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
   <link rel="preload" as="image" href="assets/img/edicoes/hero3.webp">
 </head>
 <body data-page="home">
@@ -30,11 +30,10 @@
     <div class="wrap hero__in">
       <div class="hero__tag">
         <span class="chip"><span class="dot"></span>Próxima edição</span>
-        <span class="chip" data-bind="evento.dataTexto"></span>
         <span class="chip">Betim · MG</span>
       </div>
       <h1 class="hero__title">
-        <span class="l1" aria-label="Boombay" data-fit data-fit-max="220" data-fit-vh="0.26">BOOMBAY</span>
+        <span class="l1" aria-label="Boombay" data-fit data-fit-max="220" data-fit-vh="0.23">BOOMBAY</span>
         <span class="l2">
           <span class="outline-text" data-bind="evento.edicao"></span>
           <span class="hero__badge" aria-hidden="true">
@@ -44,12 +43,15 @@
           </span>
         </span>
       </h1>
+      <p class="hero__date" id="hero-date">
+        <span class="hd-d"></span><span class="hd-sep" aria-hidden="true">—</span><span class="hd-my"><span class="hd-m"></span><span class="hd-sep" aria-hidden="true">—</span><span class="hd-y"></span></span>
+      </p>
       <div class="hero__bottom">
         <div>
           <div class="hero__info">
             <strong data-bind="evento.tema"></strong>
-            <span data-bind="evento.chamada"></span>
-            <span><span data-bind="evento.local"></span> · <span data-bind="evento.endereco"></span></span>
+            <span class="hero__when" id="hero-when"></span>
+            <span class="hero__place"><span data-icon="pin"></span><span><span data-bind="evento.local"></span><span class="hero__addr"> · <span data-bind="evento.endereco"></span></span></span></span>
           </div>
           <div class="hero__actions">
             <a class="btn btn--grad" data-magnetic id="hero-ingressos" href="#proxima"></a>
@@ -284,11 +286,11 @@
 
 </main>
 
-<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/config.js?v=10"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js?v=4" defer></script>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/home.js?v=10" defer></script>
+<script src="assets/js/main.js?v=10" defer></script>
 </body>
 </html>
