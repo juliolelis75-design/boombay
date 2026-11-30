@@ -38,7 +38,7 @@
     // Ao rolar: a foto aproxima, o título abre e o conteúdo sobe
     const st = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
     gsap.to(".hero__media img", { scale: 1.25, yPercent: 8, ease: "none", scrollTrigger: st });
-    gsap.to(".hero__title .l1", { letterSpacing: "0.06em", ease: "none", scrollTrigger: st });
+    gsap.to(".hero__title .l1", { scale: .9, transformOrigin: "0% 100%", ease: "none", scrollTrigger: st });
     gsap.to(".hero__in", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { ...st, start: "30% top" } });
     gsap.to(".hero__glow1", { x: "30vw", ease: "none", scrollTrigger: st });
   }

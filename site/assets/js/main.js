@@ -82,7 +82,7 @@
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="footer">
       <div class="wrap">
-        <p class="footer__big" aria-hidden="true">Boombay</p>
+        <p class="footer__big" aria-hidden="true" data-fit data-fit-ls="-0.06em">Boombay</p>
         <div class="footer__grid">
           <div>
             <h4>Boombay Brasil</h4>
@@ -221,6 +221,32 @@
       el.addEventListener("pointerleave", () => { qx(0); qy(0); });
     });
   }
+
+  /* ---------------- Texto que se encaixa na largura (data-fit) ----------------
+     Mede o texto e define o tamanho da fonte para caber exatamente no espaço
+     disponível. data-fit-max="220" limita o tamanho máximo em px e
+     data-fit-vh="0.26" limita pela altura da tela. */
+  const probe = document.createElement("span");
+  Object.assign(probe.style, { position: "absolute", visibility: "hidden", whiteSpace: "nowrap", left: "-9999px", top: "0", fontSize: "100px" });
+  probe.setAttribute("aria-hidden", "true");
+  function fitText() {
+    if (!probe.isConnected) document.body.appendChild(probe);
+    $$("[data-fit]").forEach((el) => {
+      const cs = getComputedStyle(el);
+      probe.textContent = el.textContent;
+      // espaçamento real do elemento, convertido para "em" (vale em qualquer tamanho)
+      const lsEm = (parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize);
+      Object.assign(probe.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, textTransform: cs.textTransform, letterSpacing: el.dataset.fitLs || lsEm + "em" });
+      const ratio = probe.getBoundingClientRect().width / 100;
+      const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!ratio || !avail) return;
+      let size = (avail * 0.965) / ratio;
+      if (el.dataset.fitMax) size = Math.min(size, +el.dataset.fitMax);
+      if (el.dataset.fitVh) size = Math.min(size, innerHeight * +el.dataset.fitVh);
+      el.style.fontSize = Math.max(24, Math.floor(size)) + "px";
+    });
+  }
+  window.BB.fitText = fitText;
 
   /* ---------------- Split de palavras ---------------- */
   function split(el) {
@@ -400,6 +426,10 @@
     });
     // páginas registram seu próprio init antes das animações
     (window.BB_PAGE_INIT || []).forEach((fn) => fn());
+    fitText();
+    let rt;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { fitText(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 120); });
+    if (document.fonts) document.fonts.ready.then(() => { fitText(); window.ScrollTrigger && ScrollTrigger.refresh(); });
     marquees(); liteYT();
     initAnimations();
     addEventListener("load", () => window.ScrollTrigger && ScrollTrigger.refresh());
