@@ -19,6 +19,16 @@ window.BOOMBAY = {
     x: "https://twitter.com/boombaybrasil",
   },
 
+  /* ---------------- FUNDO DE ESTRELAS ----------------
+     estrelas: quantidade (0 desliga o fundo)
+     velocidade: quanto elas se movem sozinhas (0 = paradas, só piscando)
+     reacaoRolagem: quanto aceleram ao rolar a página (0 = não reagem) */
+  fundo: {
+    estrelas: 140,
+    velocidade: 0.12,
+    reacaoRolagem: 0.15,
+  },
+
   /* ---------------- ENVIO DOS FORMULÁRIOS ----------------
      Se preencher "endpoint" (Formspree, Google Apps Script, Make, etc.),
      os formulários enviam um POST em JSON para lá.

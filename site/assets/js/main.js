@@ -160,38 +160,47 @@
   if (window.lenis) lenis.on("scroll", (l) => { window.BB.velocity = l.velocity; });
   else addEventListener("scroll", () => { window.BB.velocity = (scrollY - (window._py || scrollY)); window._py = scrollY; }, { passive: true });
 
-  /* ---------------- Fundo de estrelas (efeito "dobra espacial") ---------------- */
+  /* ---------------- Fundo de estrelas (calmo, com brilho suave) ----------------
+     Ajuste em config.js → fundo: { estrelas, velocidade, reacaoRolagem } */
   (function stars() {
     const cv = $("#stars"); if (!cv) return;
+    const F = Object.assign({ estrelas: 140, velocidade: 0.12, reacaoRolagem: 0.15 }, C.fundo || {});
+    if (!F.estrelas) { cv.remove(); return; }
     const ctx = cv.getContext("2d");
     let w, h, dpr, list = [];
-    const N = innerWidth < 700 ? 160 : 380;
+    const N = Math.round(innerWidth < 700 ? F.estrelas * 0.55 : F.estrelas);
     const palette = ["255,255,255", "255,194,26", "46,242,226", "255,61,203"];
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       w = cv.width = innerWidth * dpr; h = cv.height = innerHeight * dpr;
       cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
     }
-    function mk() { return { x: (Math.random() - .5) * w * 2, y: (Math.random() - .5) * h * 2, z: Math.random() * w, c: palette[Math.random() < .82 ? 0 : 1 + (Math.random() * 3 | 0)] }; }
+    const mk = (z) => ({
+      x: (Math.random() - .5) * w * 1.6, y: (Math.random() - .5) * h * 1.6, z: z ?? Math.random() * w,
+      c: palette[Math.random() < .9 ? 0 : 1 + (Math.random() * 3 | 0)],
+      r: .5 + Math.random() * 1.1, a: .25 + Math.random() * .5, tw: Math.random() * 6.28, ts: .6 + Math.random() * 1.6,
+    });
     resize(); for (let i = 0; i < N; i++) list.push(mk());
     addEventListener("resize", resize);
-    let speed = 0.6, running = true;
+    let speed = F.velocidade, running = true, t0 = performance.now();
     document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(tick); });
-    function tick() {
+    function tick(now) {
       if (!running) return;
-      const target = reduce ? 0.15 : 0.6 + Math.min(Math.abs(window.BB.velocity) * 1.6, 40);
-      speed += (target - speed) * 0.06;
-      ctx.fillStyle = "rgba(7,5,13,0.42)"; ctx.fillRect(0, 0, w, h);
+      const t = (now - t0) / 1000;
+      const boost = reduce ? 0 : Math.min(Math.abs(window.BB.velocity) * F.reacaoRolagem, 1.5);
+      speed += ((reduce ? F.velocidade * .3 : F.velocidade + boost) - speed) * 0.04;
+      ctx.clearRect(0, 0, w, h);
       const cx = w / 2, cy = h / 2;
       for (const s of list) {
-        const pz = s.z; s.z -= speed * dpr * 2;
-        if (s.z < 1) { Object.assign(s, mk()); s.z = w; continue; }
-        const k = 128 / s.z, x = s.x * k + cx, y = s.y * k + cy;
-        if (x < 0 || x > w || y < 0 || y > h) { Object.assign(s, mk()); s.z = w; continue; }
-        const pk = 128 / pz, px = s.x * pk + cx, py = s.y * pk + cy;
-        const a = Math.min(1, (1 - s.z / w) * 1.6);
-        ctx.strokeStyle = `rgba(${s.c},${a})`; ctx.lineWidth = Math.max(.6, (1 - s.z / w) * 2.4 * dpr);
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x + .1, y + .1); ctx.stroke();
+        s.z -= speed * dpr;
+        if (s.z < 20) { Object.assign(s, mk(w)); continue; }
+        const k = 160 / s.z, x = s.x * k + cx, y = s.y * k + cy;
+        if (x < -10 || x > w + 10 || y < -10 || y > h + 10) { Object.assign(s, mk(w)); continue; }
+        const near = 1 - s.z / w;                                   // 0 longe → 1 perto
+        const twinkle = .65 + .35 * Math.sin(t * s.ts + s.tw);      // pisca devagar
+        const alpha = Math.min(.85, s.a * (.35 + near) * twinkle);
+        ctx.fillStyle = `rgba(${s.c},${alpha})`;
+        ctx.beginPath(); ctx.arc(x, y, s.r * dpr * (.6 + near * .8), 0, 6.283); ctx.fill();
       }
       requestAnimationFrame(tick);
     }
