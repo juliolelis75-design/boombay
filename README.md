@@ -41,6 +41,10 @@ Em `config.js`:
 
 ## Publicar
 
+**Prévia online (Vercel):** o arquivo `vercel.json` já faz a Vercel publicar a pasta `site/` sem build. Cada `git push` atualiza o link sozinho.
+Enquanto for prévia, o `vercel.json` manda o Google **não indexar** o site (`X-Robots-Tag: noindex`). Quando ele virar o site oficial, apague o bloco `X-Robots-Tag`.
+
+
 A pasta `site/` pode ser publicada em qualquer hospedagem estática: Netlify, Vercel, Cloudflare Pages, GitHub Pages ou a hospedagem atual do boombay.com.br, enviando o conteúdo da pasta por FTP.
 
 ## Tecnologia
