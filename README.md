@@ -1,19 +1,60 @@
 # boombay
 
-Pasta do projeto boombay, sincronizada entre os PCs pelo GitHub.
+Novo site da **Boombay**, a rave de psytrance de Minas Gerais desde 2009.
 
-## Como usar em outro PC
+O site fica na pasta [`site/`](site/). É HTML, CSS e JavaScript puros, sem build: dá para abrir direto no navegador ou publicar em qualquer hospedagem.
 
-Primeira vez (baixar o projeto):
+## Páginas
 
-    git clone https://github.com/juliolelis75-design/boombay.git
+| Página | Arquivo | O que tem |
+|---|---|---|
+| Home | `site/index.html` | Banner da próxima edição com contagem regressiva; abas de Lineup, Aniversariantes, Excursões, Comissários e Info & local; galeria com rolagem horizontal; história; últimas edições; aftermovie; newsletter |
+| Fotos | `site/fotos.html` | Álbuns com filtro e visualizador em tela cheia (setas, teclado e deslizar no celular) |
+| Vídeos | `site/videos.html` | Aftermovies do YouTube (o player só carrega no clique, então a página abre rápido) |
+| Eventos | `site/eventos.html` | Próxima edição e histórico das edições |
 
-Antes de começar a trabalhar (pegar o que foi feito no outro PC):
+## Como ver o site
 
-    git pull
+Baixe ou atualize o repositório e abra o arquivo `site/index.html` no navegador (duplo clique). Não precisa instalar nada.
 
-Ao terminar (enviar o que você fez):
+## Como atualizar a cada edição
 
-    git add .
-    git commit -m "descrição do que mudou"
-    git push
+**Quase tudo fica em um arquivo só: [`site/assets/js/config.js`](site/assets/js/config.js).**
+O que ainda está provisório está marcado com `// TODO`.
+
+- **Próxima edição:** data, tema, horário, link dos ingressos
+- **Lineup:** nomes, país e tamanho no pôster (`destaque` 1, 2 ou 3). Com `anunciado: false`, os nomes aparecem borrados com "revelação em breve"
+- **Comissários autorizados:** nome, cidade, @ e WhatsApp. O público digita o @ do vendedor e o site diz se ele é autorizado
+- **Excursões:** cidade, responsável e contato
+- **Aniversariantes:** quantos dias antes/depois da festa contam e o texto do benefício
+- **FAQ, vídeos, edições anteriores e números da história**
+
+Fotos: coloque os arquivos `.webp` em `site/assets/img/galeria/` e liste em `site/assets/js/galeria-dados.js`.
+
+## Formulários (aniversário, excursão, comissário, newsletter)
+
+Em `config.js`:
+
+1. **`formularios.endpoint`**: URL de um serviço que recebe formulários (Formspree, Google Apps Script para salvar numa planilha, Make, etc.). O site envia os dados em JSON.
+2. **Sem endpoint, mas com `contato.whatsapp`**: o formulário abre o WhatsApp da produção com a mensagem já preenchida.
+3. **Sem nenhum dos dois**: modo demonstração (o formulário funciona, mas não envia para lugar nenhum).
+
+## Publicar
+
+A pasta `site/` pode ser publicada em qualquer hospedagem estática: Netlify, Vercel, Cloudflare Pages, GitHub Pages ou a hospedagem atual do boombay.com.br, enviando o conteúdo da pasta por FTP.
+
+## Tecnologia
+
+- Animações de rolagem: [GSAP + ScrollTrigger](https://gsap.com) e rolagem suave com [Lenis], ambos dentro de `site/assets/vendor/`, então o site não depende de CDN
+- Fontes: Unbounded e Space Grotesk (Google Fonts)
+- Respeita a opção "reduzir movimento" do sistema e funciona no celular
+
+[Lenis]: https://github.com/darkroomengineering/lenis
+
+## Sincronizar entre PCs
+
+```
+git pull                         # antes de começar
+git add . && git commit -m "..." # ao terminar
+git push
+```

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eventos · Boombay Brasil</title>
+  <meta name="description" content="Próxima edição e histórico de eventos da Boombay em Betim, Minas Gerais.">
+  <meta name="theme-color" content="#07050d">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="eventos">
+<main>
+
+  <section class="page-hero">
+    <div class="glow page-hero__glow" style="background:var(--orange)"></div>
+    <div class="wrap">
+      <span class="eyebrow">Agenda</span>
+      <h1 class="h-xl" data-split style="margin-top:18px">Even<span class="grad-text">tos</span></h1>
+      <p class="lead reveal">A próxima edição e a trajetória da Boombay, desde 2009.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="next-event reveal" id="next-event"></div>
+    </div>
+  </section>
+  <div class="marquee" data-marquee aria-hidden="true">
+    <div class="marquee__track"><div class="marquee__item"><span>Edições anteriores</span><span data-icon="star" style="color:var(--gold);display:inline-flex"></span><span class="o">Desde 2009</span><span data-icon="star" style="color:var(--pink);display:inline-flex"></span></div></div>
+  </div>
+  <section class="section">
+    <div class="wrap past" id="past"></div>
+  </section>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/eventos.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

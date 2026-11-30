@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boombay Brasil · Rave open air em Minas Gerais desde 2009</title>
+  <meta name="description" content="Boombay: a rave de psytrance de Minas Gerais desde 2009. Próxima edição, lineup, aniversariantes, excursões e comissários autorizados.">
+  <meta name="theme-color" content="#07050d">
+  <meta property="og:title" content="Boombay Brasil">
+  <meta property="og:description" content="A rave de psytrance de Minas Gerais desde 2009.">
+  <meta property="og:image" content="assets/img/edicoes/hero3.webp">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" href="assets/img/edicoes/hero3.webp">
+</head>
+<body data-page="home">
+<main>
+
+  <!-- ================= HERO: PRÓXIMA EDIÇÃO ================= -->
+  <section class="hero" id="topo">
+    <div class="hero__media"><img src="assets/img/edicoes/hero3.webp" alt="Palco principal da Boombay lotado durante o dia" width="1600" height="1067"></div>
+    <div class="glow hero__glow1"></div><div class="glow hero__glow2"></div>
+    <div class="wrap hero__in">
+      <div class="hero__tag">
+        <span class="chip"><span class="dot"></span>Próxima edição</span>
+        <span class="chip" data-bind="evento.dataTexto"></span>
+        <span class="chip">Betim · MG</span>
+      </div>
+      <h1 class="hero__title">
+        <span class="l1" aria-label="Boombay">BOOMBAY</span>
+        <span class="l2">
+          <span class="outline-text" data-bind="evento.edicao"></span>
+          <span class="hero__badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+              <text font-family="Unbounded" font-size="9.4" font-weight="700" letter-spacing="2.2" fill="#120a00"><textPath href="#circ">DESDE 2009 ✦ PSYTRANCE ✦ OPEN AIR ✦</textPath></text>
+              <path d="M50 38c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12 6.4-.6 11.4-5.6 12-12z" fill="#120a00"/></svg>
+          </span>
+        </span>
+      </h1>
+      <div class="hero__bottom">
+        <div>
+          <div class="hero__info">
+            <strong data-bind="evento.tema"></strong>
+            <span data-bind="evento.chamada"></span>
+            <span><span data-bind="evento.local"></span> · <span data-bind="evento.endereco"></span></span>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--grad" data-magnetic id="hero-ingressos" href="#proxima"></a>
+            <a class="btn btn--ghost" data-magnetic href="#proxima" data-open-tab="lineup">Ver lineup</a>
+          </div>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Contagem regressiva para a próxima edição">
+          <div><b data-cd="d">00</b><small>dias</small></div>
+          <div><b data-cd="h">00</b><small>horas</small></div>
+          <div><b data-cd="m">00</b><small>min</small></div>
+          <div><b data-cd="s">00</b><small>seg</small></div>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" data-marquee>
+    <div class="marquee__track">
+      <div class="marquee__item"><span>Feel the vibe</span><svg class="star" viewBox="0 0 24 24" fill="#ffc21a"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="o">Psytrance</span><svg class="star" viewBox="0 0 24 24" fill="#ff3dcb"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span>Open air</span><svg class="star" viewBox="0 0 24 24" fill="#2ef2e2"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="o">Minas Gerais</span><svg class="star" viewBox="0 0 24 24" fill="#c8ff3d"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></div>
+    </div>
+  </div>
+
+  <!-- ================= HUB DA PRÓXIMA EDIÇÃO ================= -->
+  <section class="section hub" id="proxima">
+    <div class="wrap">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="eyebrow">Boombay <span data-bind="evento.edicao"></span></span>
+          <h2 class="h-lg" data-split style="margin-top:16px">Tudo sobre a <span class="grad-text">próxima</span> edição</h2>
+        </div>
+        <p class="lead reveal">Lineup, cadastro de aniversariante, excursões e a lista oficial de comissários, tudo em um lugar só.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Próxima edição">
+        <span class="tabs__pill" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-lineup" aria-controls="p-lineup" aria-selected="true" data-tab="lineup">Lineup</button>
+        <button class="tab" role="tab" id="tab-aniversario" aria-controls="p-aniversario" aria-selected="false" tabindex="-1" data-tab="aniversario">Aniversariantes</button>
+        <button class="tab" role="tab" id="tab-excursoes" aria-controls="p-excursoes" aria-selected="false" tabindex="-1" data-tab="excursoes">Excursões</button>
+        <button class="tab" role="tab" id="tab-comissarios" aria-controls="p-comissarios" aria-selected="false" tabindex="-1" data-tab="comissarios">Comissários</button>
+        <button class="tab" role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" tabindex="-1" data-tab="info">Info &amp; local</button>
+      </div>
+
+      <!-- LINEUP -->
+      <div class="panel" role="tabpanel" id="p-lineup" aria-labelledby="tab-lineup">
+        <div class="lineup" id="lineup-list"></div>
+        <div class="lineup__float" aria-hidden="true"><img alt=""></div>
+      </div>
+
+      <!-- ANIVERSARIANTES -->
+      <div class="panel" role="tabpanel" id="p-aniversario" aria-labelledby="tab-aniversario" hidden>
+        <div class="grid-2">
+          <div class="card card--glow">
+            <div class="bigicon" data-icon="cake"></div>
+            <h3>Faz aniversário perto da festa?</h3>
+            <p data-bind="aniversario.beneficio"></p>
+            <ul class="checks">
+              <li>Cadastro gratuito e rápido</li>
+              <li>Válido para quem faz aniversário até <b data-bind="aniversario.janelaDias"></b> dias antes ou depois da festa</li>
+              <li>Confirmação feita pela produção no seu WhatsApp</li>
+              <li>Documento com foto obrigatório na entrada</li>
+            </ul>
+          </div>
+          <div class="card">
+            <form class="form" data-form="aniversario" novalidate>
+              <div class="field"><input name="nome" id="an-nome" placeholder=" " required autocomplete="name"><label for="an-nome">Nome completo</label></div>
+              <div class="form__row">
+                <div class="field"><input name="nascimento" id="an-nasc" type="date" required data-check="aniversario"><label for="an-nasc">Data de nascimento</label></div>
+                <div class="field"><input name="whatsapp" id="an-wa" placeholder=" " required inputmode="tel" data-phone autocomplete="tel"><label for="an-wa">WhatsApp</label></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><input name="instagram" id="an-ig" placeholder=" "><label for="an-ig">@ do Instagram</label></div>
+                <div class="field"><input name="cidade" id="an-cid" placeholder=" " required autocomplete="address-level2"><label for="an-cid">Cidade</label></div>
+              </div>
+              <div class="field"><input name="email" id="an-mail" type="email" placeholder=" " autocomplete="email"><label for="an-mail">E-mail (opcional)</label></div>
+              <label class="consent"><input type="checkbox" name="consent" required> Confirmo que tenho 18 anos ou mais e autorizo o contato da produção.</label>
+              <button class="btn btn--grad" type="submit">Cadastrar aniversário</button>
+              <div class="form__ok" role="status"><b>Cadastro recebido!</b>A produção vai confirmar seus benefícios pelo WhatsApp. Até a pista! <br><button type="button" class="btn btn--ghost btn--sm" style="margin-top:14px" data-form-reset>Cadastrar outra pessoa</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXCURSÕES -->
+      <div class="panel" role="tabpanel" id="p-excursoes" aria-labelledby="tab-excursoes" hidden>
+        <div class="grid-2">
+          <div>
+            <div class="search"><span data-icon="search"></span><input type="search" id="exc-busca" placeholder="Buscar sua cidade…" aria-label="Buscar excursão por cidade"></div>
+            <div class="list" id="exc-list"></div>
+          </div>
+          <div class="card card--glow">
+            <div class="bigicon" data-icon="bus"></div>
+            <h3>Organize uma excursão</h3>
+            <p>Leva uma galera da sua cidade? Cadastre sua excursão para virar parceiro oficial e aparecer nesta lista.</p>
+            <form class="form" data-form="excursao" novalidate>
+              <div class="field"><input name="nome" id="ex-nome" placeholder=" " required autocomplete="name"><label for="ex-nome">Seu nome</label></div>
+              <div class="form__row">
+                <div class="field"><input name="cidade" id="ex-cid" placeholder=" " required><label for="ex-cid">Cidade de saída</label></div>
+                <div class="field">
+                  <select name="uf" id="ex-uf" required>
+                    <option value="MG">MG</option><option>SP</option><option>RJ</option><option>ES</option><option>GO</option><option>DF</option><option>BA</option><option>PR</option><option>SC</option><option>RS</option><option>MT</option><option>MS</option><option>TO</option><option>Outro</option>
+                  </select><label for="ex-uf">Estado</label></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><input name="whatsapp" id="ex-wa" placeholder=" " required inputmode="tel" data-phone><label for="ex-wa">WhatsApp</label></div>
+                <div class="field">
+                  <select name="pessoas" id="ex-pes" required><option>Até 15</option><option>16 a 30</option><option>31 a 50</option><option>Mais de 50</option></select><label for="ex-pes">Pessoas (estimativa)</label></div>
+              </div>
+              <div class="field"><input name="instagram" id="ex-ig" placeholder=" "><label for="ex-ig">@ da excursão</label></div>
+              <button class="btn btn--grad" type="submit">Quero ser parceiro</button>
+              <div class="form__ok" role="status"><b>Recebemos!</b>A produção vai entrar em contato para alinhar sua excursão.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMISSÁRIOS -->
+      <div class="panel" role="tabpanel" id="p-comissarios" aria-labelledby="tab-comissarios" hidden>
+        <div class="grid-2">
+          <div>
+            <div class="alert"><span data-icon="warn"></span><p><b>Evite golpes.</b> Compre só na bilheteria oficial ou com os comissários desta lista. Digite o <b>@</b> ou o nome de quem está te vendendo para conferir.</p></div>
+            <div class="search"><span data-icon="search"></span><input type="search" id="com-busca" placeholder="Nome, cidade ou @instagram…" aria-label="Verificar comissário"></div>
+            <div class="verify-result" id="com-verify" role="status" aria-live="polite"></div>
+            <div class="list" id="com-list"></div>
+          </div>
+          <div class="card card--glow">
+            <div class="bigicon" data-icon="shield"></div>
+            <h3>Seja um comissário</h3>
+            <p>Venda ingressos da Boombay, ganhe comissão e entre para o time oficial.</p>
+            <form class="form" data-form="comissario" novalidate>
+              <div class="field"><input name="nome" id="co-nome" placeholder=" " required autocomplete="name"><label for="co-nome">Nome completo</label></div>
+              <div class="form__row">
+                <div class="field"><input name="whatsapp" id="co-wa" placeholder=" " required inputmode="tel" data-phone><label for="co-wa">WhatsApp</label></div>
+                <div class="field"><input name="instagram" id="co-ig" placeholder=" " required><label for="co-ig">@ do Instagram</label></div>
+              </div>
+              <div class="field"><input name="cidade" id="co-cid" placeholder=" " required><label for="co-cid">Cidade</label></div>
+              <div class="field"><textarea name="experiencia" id="co-exp" placeholder=" "></textarea><label for="co-exp">Já vendeu ingressos antes? Conte pra gente</label></div>
+              <button class="btn btn--grad" type="submit">Enviar inscrição</button>
+              <div class="form__ok" role="status"><b>Inscrição enviada!</b>Se aprovado, você recebe seu link de vendas e entra na lista oficial.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="panel" role="tabpanel" id="p-info" aria-labelledby="tab-info" hidden>
+        <div class="info-grid">
+          <div class="card"><small>Quando</small><strong data-bind="evento.dataTexto"></strong><span class="item__meta" data-bind="evento.horario"></span></div>
+          <div class="card"><small>Onde</small><strong data-bind="evento.local"></strong><span class="item__meta" data-bind="evento.endereco"></span></div>
+          <div class="card"><small>Classificação</small><strong>18+</strong><span class="item__meta" data-bind="evento.classificacao"></span></div>
+        </div>
+        <div class="grid-2">
+          <div class="map" id="map"></div>
+          <div class="faq" id="faq"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEEL THE VIBE (rolagem horizontal) ================= -->
+  <section class="vibe" id="vibe">
+    <div class="vibe__pin">
+      <div class="vibe__title">
+        <h2 class="h-xl" data-split>Feel the <span class="grad-text">vibe</span></h2>
+        <a class="btn btn--ghost" href="fotos.html">Ver todas as fotos <span data-icon="arrow"></span></a>
+      </div>
+      <div class="vibe__scroller"><div class="vibe__track" id="vibe-track"></div></div>
+    </div>
+  </section>
+
+  <div class="marquee marquee--tilt" data-marquee="rev" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__item"><span>Dance agora</span><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="o">O tempo não repete</span><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></div>
+    </div>
+  </div>
+
+  <!-- ================= HISTÓRIA ================= -->
+  <section class="section" id="historia">
+    <div class="wrap story">
+      <div class="story__media reveal">
+        <img src="assets/img/galeria/g17_03.webp" alt="Público dançando em frente ao palco da Boombay" data-speed="-0.15" loading="lazy">
+        <span class="story__year">2009</span>
+      </div>
+      <div>
+        <span class="eyebrow">Nossa história</span>
+        <p class="big-quote" data-split>Desde 2009 o ponto de encontro de quem busca <span class="hl">diversão, alegria</span> e boa música em Minas.</p>
+        <p class="lead reveal">A Boombay nasceu para transformar a cena eletrônica mineira e virou um espaço de união e celebração, onde todo mundo se conecta pela energia positiva da pista. São mais de 18 anos levando psytrance e entretenimento para o público mineiro.</p>
+        <div class="stats" id="stats" data-stagger></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDIÇÕES ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section__head section__head--row">
+        <h2 class="h-lg" data-split>Últimas <span class="outline-text">edições</span></h2>
+        <a class="btn btn--ghost reveal" href="eventos.html">Todos os eventos</a>
+      </div>
+      <div class="timeline" id="timeline" data-stagger></div>
+    </div>
+  </section>
+
+  <!-- ================= AFTERMOVIE ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Aftermovie</span>
+        <h2 class="h-lg" data-split>Aperte o <span class="grad-text">play</span></h2>
+      </div>
+      <div class="reveal" id="aftermovie"></div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="section" id="novidades" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="glow" style="width:420px;height:420px;left:-120px;top:-160px;background:var(--pink)"></div>
+        <div class="glow" style="width:420px;height:420px;right:-120px;bottom:-160px;background:var(--cyan);opacity:.3"></div>
+        <span class="eyebrow">Fique por dentro</span>
+        <h2 class="h-md" style="margin-top:16px">Seja o primeiro a saber<br>do <span class="grad-text">lineup</span> e dos lotes</h2>
+        <form class="cta__form form" data-form="newsletter" novalidate>
+          <div class="field" style="flex:1"><input name="email" type="email" placeholder="Seu melhor e-mail" required aria-label="E-mail" style="min-height:52px;padding:0 18px;border:0;background:none"></div>
+          <button class="btn btn--grad" type="submit">Quero receber</button>
+          <div class="form__ok" role="status" style="width:100%"><b>Pronto!</b>Você vai receber as novidades em primeira mão.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

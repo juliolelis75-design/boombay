@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fotos · Boombay Brasil</title>
+  <meta name="description" content="Galeria de fotos das edições da Boombay, a rave de psytrance de Minas Gerais.">
+  <meta name="theme-color" content="#07050d">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fotos">
+<main>
+
+  <section class="page-hero">
+    <div class="glow page-hero__glow"></div>
+    <div class="wrap">
+      <span class="eyebrow">Galeria</span>
+      <h1 class="h-xl" data-split style="margin-top:18px">Fo<span class="grad-text">tos</span></h1>
+      <p class="lead reveal">Os melhores registros da pista, pelos fotógrafos oficiais da Boombay. Toque em uma foto para ampliar.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="Escolher álbum"></div>
+      <p class="album-meta" id="album-meta"></p>
+      <div class="masonry" id="masonry"></div>
+    </div>
+  </section>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lightbox__btn lightbox__close" aria-label="Fechar" data-icon="close"></button>
+    <button class="lightbox__btn lightbox__prev" aria-label="Foto anterior" data-icon="left"></button>
+    <img alt="">
+    <button class="lightbox__btn lightbox__next" aria-label="Próxima foto" data-icon="right"></button>
+    <div class="lightbox__cap"></div>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/galeria-dados.js"></script>
+<script src="assets/js/fotos.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
