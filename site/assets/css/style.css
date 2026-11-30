@@ -181,7 +181,9 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 .hero__title { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.045em; margin: 0; }
-.hero__title .l1 { display: block; white-space: nowrap; font-size: clamp(44px, 11vw, 200px); letter-spacing: -.045em; }
+.hero__in { container-type: inline-size; }
+/* Cabe na largura do conteúdo só com CSS (o JS refina depois) */
+.hero__title .l1 { display: block; white-space: nowrap; letter-spacing: -.045em; font-size: clamp(40px, 10vw, 190px); font-size: min(14.9cqw, 220px, 26vh); }
 .hero__title .l1 .ch { display: inline-block; will-change: transform; }
 .hero__title .l2 { display: flex; align-items: center; gap: .25em; font-size: clamp(40px, 8.5vw, 140px); }
 .hero__title .l2 .outline-text { -webkit-text-stroke-width: 2px; }
@@ -465,7 +467,8 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 
 /* ---------------- FOOTER ---------------- */
 .footer { position: relative; padding: 80px 0 30px; overflow: hidden; }
-.footer__big { font-family: var(--display); font-weight: 900; font-size: 11vw; line-height: .85; letter-spacing: -.06em; text-transform: uppercase; text-align: center; margin: 0 0 40px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; white-space: nowrap; }
+.footer > .wrap, .page-hero > .wrap { container-type: inline-size; }
+.footer__big { font-family: var(--display); font-weight: 900; font-size: 10vw; font-size: 15.1cqw; line-height: .85; letter-spacing: -.06em; text-transform: uppercase; text-align: center; margin: 0 0 40px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; white-space: nowrap; }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; padding-top: 40px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr; } }
 .footer h4 { font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; font-weight: 600; }
@@ -480,7 +483,7 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 
 /* ---------------- PÁGINAS INTERNAS ---------------- */
 .page-hero { position: relative; padding: 170px 0 70px; overflow: hidden; }
-.page-hero .h-xl { font-size: clamp(52px, 13vw, 220px); white-space: nowrap; }
+.page-hero .h-xl { font-size: clamp(44px, 11vw, 180px); font-size: min(12.5cqw, 210px); white-space: nowrap; }
 .page-hero .lead { margin-top: 24px; }
 .page-hero__glow { width: 50vw; height: 50vw; right: -15vw; top: -10vw; background: var(--pink); opacity: .25; }
 
