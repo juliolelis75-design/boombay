@@ -37,7 +37,7 @@ window.BOOMBAY = {
      Se ficar vazio e houver WhatsApp acima, o formulário abre o WhatsApp
      da produção já com a mensagem preenchida. */
   formularios: {
-    endpoint: "", // TODO ex: "https://script.google.com/macros/s/XXXXXXXX/exec"
+    endpoint: "https://script.google.com/macros/s/AKfycbxB79_7blAVWZWMFpSoYVhaHdep557schBCK6y4ZJexCnYyw6e3cRbu55i6ROQJRJiP/exec",
   },
 
   /* ---------------- PRÓXIMA EDIÇÃO ---------------- */
