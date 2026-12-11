@@ -172,7 +172,6 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .hero__glow1 { width: 50vw; height: 50vw; left: -10vw; top: 10vh; background: var(--violet); z-index: -1; opacity: .35; }
 .hero__glow2 { width: 40vw; height: 40vw; right: -10vw; bottom: 0; background: var(--orange); z-index: -1; opacity: .3; }
 .hero__in { width: 100%; }
-.hero__tag { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
   background: rgba(255,255,255,.07); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -236,8 +235,6 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
   .hero__media::after {
     background: linear-gradient(180deg, rgba(7,5,13,.55) 0%, rgba(7,5,13,.25) 22%, rgba(7,5,13,.72) 52%, rgba(7,5,13,.94) 78%, var(--bg) 100%);
   }
-  .hero__tag { margin-bottom: 14px; gap: 8px; }
-  .hero__tag .chip { padding: 7px 12px; font-size: 13px; }
   .hero__title .l2 { font-size: 12.5cqw; }
   .hero__title .l2 .outline-text { -webkit-text-stroke-width: 1.5px; }
   .hero__badge { width: 19cqw; }

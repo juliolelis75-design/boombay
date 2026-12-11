@@ -65,7 +65,6 @@
     tl.from(".hero__media img", { scale: 1.35, duration: 2.4, ease: "power3.out" }, 0)
       .from(".hero__title .ch", { yPercent: 120, rotate: 12, opacity: 0, duration: 1.4, stagger: .06 }, .2)
       .from(".hero__title .l2 > *", { y: 60, opacity: 0, duration: 1.2, stagger: .12 }, .7)
-      .from(".hero__tag > *", { y: 20, opacity: 0, duration: 1, stagger: .08 }, .9)
       .from(".hero__date .hd-d, .hero__date .hd-my", { y: 50, opacity: 0, duration: 1.2, stagger: .1 }, .8)
       .from(".hero__info > *, .hero__actions", { y: 30, opacity: 0, duration: 1, stagger: .07 }, 1)
       .from(".countdown > div", { y: 40, opacity: 0, duration: 1, stagger: .08 }, 1.1);
