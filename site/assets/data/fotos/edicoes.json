@@ -4,27 +4,31 @@
   "titulo": "Boombay Interestelar · 17 Anos",
   "ano": 2026,
   "total": 2316,
-  "capa": "17/phill-s/foto-1"
+  "capa": "17/phill-s/foto-1",
+  "fotografos": 4
  },
  {
   "edicao": "16",
   "titulo": "Boombay Dubai · 16 Anos",
   "ano": 2025,
   "total": 1510,
-  "capa": "16/phill-s/foto-1"
+  "capa": "16/phill-s/foto-1",
+  "fotografos": 4
  },
  {
   "edicao": "15",
   "titulo": "Boombay Futurista · 15 Anos",
   "ano": 2024,
   "total": 1043,
-  "capa": "15/phill-s/foto-539"
+  "capa": "15/phill-s/foto-539",
+  "fotografos": 5
  },
  {
   "edicao": "14",
   "titulo": "Boombay 14 Anos",
   "ano": 2023,
   "total": 698,
-  "capa": "14/phill-s/wrtsdfo8707"
+  "capa": "14/phill-s/wrtsdfo8707",
+  "fotografos": 1
  }
 ]

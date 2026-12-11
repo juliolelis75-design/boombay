@@ -131,7 +131,9 @@ def salvar_indice(edicao, titulo, ano, fotos, creditos):
     eds = json.loads(lista.read_text(encoding="utf-8")) if lista.exists() else []
     eds = [e for e in eds if e["edicao"] != str(edicao)]
     capa = fotos[0][0] if fotos else ""
-    eds.append({"edicao": str(edicao), "titulo": titulo, "ano": ano, "total": len(fotos), "capa": capa})
+    antigo = next((e for e in json.loads(lista.read_text(encoding="utf-8")) if e["edicao"] == str(edicao)), {}) if lista.exists() else {}
+    capa = antigo.get("capa") if antigo.get("capa") in {f[0] for f in fotos} else capa   # mantém capa escolhida
+    eds.append({"edicao": str(edicao), "titulo": titulo, "ano": ano, "total": len(fotos), "fotografos": len(creditos), "capa": capa})
     eds.sort(key=lambda e: -int(re.sub(r"\D", "", e["edicao"]) or 0))
     lista.write_text(json.dumps(eds, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Índice salvo: site/assets/data/fotos/{edicao}.json ({len(fotos)} fotos)")

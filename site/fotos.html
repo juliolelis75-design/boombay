@@ -14,28 +14,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body data-page="fotos">
 <main>
 
-  <section class="page-hero">
-    <div class="glow page-hero__glow"></div>
-    <div class="wrap">
-      <span class="eyebrow">Galeria</span>
-      <h1 class="h-xl" data-split data-fit data-fit-max="210" data-fit-ls="-0.03em" style="margin-top:18px">Fo<span class="grad-text">tos</span></h1>
-      <p class="lead reveal">Todas as fotos de cada edição, pelos fotógrafos oficiais da Boombay. Escolha a edição, filtre pelo fotógrafo e toque para ampliar.</p>
+  <!-- LISTA DE ÁLBUNS -->
+  <div id="v-lista">
+    <section class="page-hero">
+      <div class="glow page-hero__glow"></div>
+      <div class="wrap">
+        <span class="eyebrow">Galeria</span>
+        <h1 class="h-xl" data-split data-fit data-fit-max="210" data-fit-ls="-0.03em" style="margin-top:18px">Fo<span class="grad-text">tos</span></h1>
+        <p class="lead reveal">Todos os álbuns da Boombay, pelos fotógrafos oficiais. Escolha uma edição para ver as fotos.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="albums" id="albums"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DENTRO DO ÁLBUM -->
+  <div id="v-album" hidden>
+    <section class="album-hero">
+      <div class="album-hero__bg" id="album-bg"></div>
+      <div class="wrap album-hero__in">
+        <a class="album-back" href="fotos.html" id="album-voltar"><span data-icon="left"></span>Todos os álbuns</a>
+        <span class="eyebrow" id="album-eyebrow"></span>
+        <h1 class="album-hero__title" id="album-titulo"></h1>
+        <p class="album-hero__meta" id="album-meta" aria-live="polite"></p>
+      </div>
+    </section>
+    <div class="album-bar" id="album-bar">
+      <div class="wrap">
+        <div class="fotografos" id="fotografos" role="group" aria-label="Filtrar por fotógrafo"></div>
+      </div>
     </div>
-  </section>
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="filters" id="filters" role="group" aria-label="Escolher edição"></div>
-      <div class="fotografos" id="fotografos" role="group" aria-label="Filtrar por fotógrafo"></div>
-      <p class="album-meta" id="album-meta" aria-live="polite"></p>
-      <div class="masonry" id="masonry"></div>
-      <button class="btn btn--ghost mais" id="mais" type="button" hidden>Carregar mais fotos</button>
-    </div>
-  </section>
+    <section class="section album-fotos">
+      <div class="wrap">
+        <div class="masonry" id="masonry"></div>
+        <button class="btn btn--ghost mais" id="mais" type="button" hidden>Carregar mais fotos</button>
+      </div>
+    </section>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
     <button class="lightbox__btn lightbox__close" aria-label="Fechar" data-icon="close"></button>
     <button class="lightbox__btn lightbox__prev" aria-label="Foto anterior" data-icon="left"></button>
@@ -45,11 +69,11 @@
   </div>
 </main>
 
-<script src="assets/js/config.js?v=15"></script>
+<script src="assets/js/config.js?v=17"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fotos.js?v=15" defer></script>
-<script src="assets/js/main.js?v=15" defer></script>
+<script src="assets/js/fotos.js?v=17" defer></script>
+<script src="assets/js/main.js?v=17" defer></script>
 </body>
 </html>
