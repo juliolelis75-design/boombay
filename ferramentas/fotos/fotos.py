@@ -15,10 +15,11 @@ Uso para um álbum novo (passo a passo completo em ferramentas/fotos/README.md):
             Revista Tribus/
             Tulio Barros (@tuliogb)/
 
-Requisitos: Python 3.9+ e Pillow  (pip install pillow)
+Requisitos: Python 3.9+  (pip install pillow boto3)
 Credenciais (só na sua máquina, nunca no GitHub) no arquivo ferramentas/fotos/.env:
     CLOUDFLARE_ACCOUNT_ID=...
-    CLOUDFLARE_API_TOKEN=...
+    R2_ACCESS_KEY_ID=...
+    R2_SECRET_ACCESS_KEY=...
 """
 import argparse, concurrent.futures as cf, io, json, os, re, sys, time, unicodedata, urllib.request, urllib.error
 from pathlib import Path
@@ -76,36 +77,29 @@ def converter(origem, destino_base):
 
 # ---------------------------------------------------------------- Cloudflare R2
 class R2:
+    """Envio pelo acesso S3 do Cloudflare R2 (token "Leitura e gravação de objetos")."""
     def __init__(self):
         carregar_env()
-        self.conta = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-        self.token = os.environ.get("CLOUDFLARE_API_TOKEN", "proxy")
-        if not self.conta:
-            sys.exit("Defina CLOUDFLARE_ACCOUNT_ID em ferramentas/fotos/.env")
-        self.base = f"https://api.cloudflare.com/client/v4/accounts/{self.conta}/r2/buckets/{BUCKET}/objects/"
+        try:
+            import boto3
+        except ImportError:
+            sys.exit("Falta o boto3. Rode:  pip install boto3")
+        faltam = [k for k in ("CLOUDFLARE_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY") if not os.environ.get(k)]
+        if faltam:
+            sys.exit("Defina em ferramentas/fotos/.env: " + ", ".join(faltam))
+        from botocore.config import Config
+        self.s3 = boto3.client(
+            "s3", endpoint_url=f"https://{os.environ['CLOUDFLARE_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
+            region_name="auto", config=Config(retries={"max_attempts": 8, "mode": "adaptive"}, max_pool_connections=32))
 
-    def put(self, chave, dados, tipo="image/webp", tentativas=6):
-        url = self.base + urllib.request.quote(chave, safe="/")
-        for t in range(tentativas):
-            req = urllib.request.Request(url, data=dados, method="PUT", headers={
-                "Authorization": f"Bearer {self.token}",
-                "Content-Type": tipo,
-                "Cache-Control": "public, max-age=31536000, immutable",
-            })
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    return r.status
-            except urllib.error.HTTPError as e:
-                if e.code in (429, 500, 502, 503, 504) and t < tentativas - 1:
-                    time.sleep(2 ** t); continue
-                raise RuntimeError(f"{chave}: HTTP {e.code} {e.read()[:300]!r}")
-            except urllib.error.URLError:
-                if t < tentativas - 1:
-                    time.sleep(2 ** t); continue
-                raise
+    def put(self, chave, dados, tipo="image/webp"):
+        self.s3.put_object(Bucket=BUCKET, Key=chave, Body=dados, ContentType=tipo,
+                           CacheControl="public, max-age=31536000, immutable")
+        return 200
 
 
-def subir_pasta(pasta_local, prefixo, paralelo=8):
+def subir_pasta(pasta_local, prefixo, paralelo=16):
     """Sobe todos os .webp de pasta_local para <prefixo>/... no R2. Pula os já enviados (registro .enviados)."""
     r2 = R2()
     pasta_local = Path(pasta_local)
@@ -115,14 +109,15 @@ def subir_pasta(pasta_local, prefixo, paralelo=8):
     print(f"Enviando {len(arquivos)} arquivos para o Cloudflare ({len(feitos)} já enviados)...")
     ok = 0
     with open(reg, "a") as log, cf.ThreadPoolExecutor(paralelo) as ex:
-        fut = {ex.submit(r2.put, f"{prefixo}/{p.relative_to(pasta_local).as_posix()}", p.read_bytes()): p for p in arquivos}
+        # cada arquivo é lido só na hora do envio (não carrega tudo na memória)
+        fut = {ex.submit(lambda p=p: r2.put(f"{prefixo}/{p.relative_to(pasta_local).as_posix()}", p.read_bytes())): p for p in arquivos}
         for f in cf.as_completed(fut):
             p = fut[f]
             f.result()
             log.write(p.relative_to(pasta_local).as_posix() + "\n"); log.flush()
             ok += 1
             if ok % 200 == 0:
-                print(f"  {ok}/{len(arquivos)}")
+                print(f"  {ok}/{len(arquivos)}", flush=True)
     print(f"Enviados: {ok}")
 
 
@@ -143,6 +138,14 @@ def salvar_indice(edicao, titulo, ano, fotos, creditos):
 
 
 # ---------------------------------------------------------------- comando: album
+def _converter_tarefa(t):
+    arq, rel, ci, saida, heic = t
+    if heic:
+        from pillow_heif import register_heif_opener; register_heif_opener()
+    w, h = converter(arq, Path(saida) / rel)
+    return [rel, w, h, ci]
+
+
 def cmd_album(a):
     pasta = Path(a.pasta)
     if not pasta.is_dir():
@@ -154,11 +157,12 @@ def cmd_album(a):
     titulo = a.titulo or f"Boombay {a.edicao} Anos"
     # junta com o que já existe da edição (permite subir fotógrafos em dias diferentes)
     atual = INDICE / f"{a.edicao}.json"
-    fotos, creditos = [], []
+    fotos, creditos, ano = [], [], a.ano or ""
     if atual.exists():
         d = json.loads(atual.read_text(encoding="utf-8"))
         fotos, creditos = d["fotos"], d["creditos"]
         titulo = a.titulo or d["titulo"]
+        ano = a.ano or d.get("ano", "")
     tarefas = []
     for sp in subpastas:
         credito = sp.name.strip()
@@ -174,18 +178,14 @@ def cmd_album(a):
     if a.heic:
         from pillow_heif import register_heif_opener; register_heif_opener()
 
-    def um(t):
-        arq, rel, ci = t
-        w, h = converter(arq, saida / rel)
-        return [rel, w, h, ci]
     with cf.ProcessPoolExecutor() as ex:
-        for i, r in enumerate(ex.map(um, tarefas), 1):
+        for i, r in enumerate(ex.map(_converter_tarefa, [(arq, rel, ci, str(saida), a.heic) for arq, rel, ci in tarefas]), 1):
             fotos.append(r)
             if i % 100 == 0:
                 print(f"  {i}/{len(tarefas)}")
     if not a.sem_upload:
         subir_pasta(saida, "fotos")
-    salvar_indice(a.edicao, titulo, a.ano or "", fotos, creditos)
+    salvar_indice(a.edicao, titulo, ano, fotos, creditos)
     print("\nPronto! Agora publique o site (commit + push) para o álbum aparecer.")
 
 

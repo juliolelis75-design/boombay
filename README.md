@@ -9,7 +9,7 @@ O site fica na pasta [`site/`](site/). É HTML, CSS e JavaScript puros, sem buil
 | Página | Arquivo | O que tem |
 |---|---|---|
 | Home | `site/index.html` | Banner da próxima edição com contagem regressiva; abas de Lineup, Aniversariantes, Excursões, Comissários e Info & local; galeria com rolagem horizontal; história; últimas edições; aftermovie; newsletter |
-| Fotos | `site/fotos.html` | Álbuns com filtro e visualizador em tela cheia (setas, teclado e deslizar no celular) |
+| Fotos | `site/fotos.html` | Uma aba por edição, filtro por fotógrafo, rolagem infinita e visualizador em tela cheia com o crédito de cada foto. As fotos ficam no Cloudflare R2 |
 | Vídeos | `site/videos.html` | Aftermovies do YouTube (o player só carrega no clique, então a página abre rápido) |
 | Eventos | `site/eventos.html` | Próxima edição e histórico das edições |
 
@@ -29,7 +29,7 @@ O que ainda está provisório está marcado com `// TODO`.
 - **Aniversariantes:** quantos dias antes/depois da festa contam e o texto do benefício
 - **FAQ, vídeos, edições anteriores e números da história**
 
-Fotos: coloque os arquivos `.webp` em `site/assets/img/galeria/` e liste em `site/assets/js/galeria-dados.js`.
+Fotos: para subir o álbum de uma edição, siga [`ferramentas/fotos/README.md`](ferramentas/fotos/README.md) (uma subpasta por fotógrafo, um comando).
 
 ## Formulários (aniversário, excursão, comissário, newsletter)
 

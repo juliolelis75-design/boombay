@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
 </head>
 <body data-page="fotos">
 <main>
@@ -24,14 +24,16 @@
     <div class="wrap">
       <span class="eyebrow">Galeria</span>
       <h1 class="h-xl" data-split data-fit data-fit-max="210" data-fit-ls="-0.03em" style="margin-top:18px">Fo<span class="grad-text">tos</span></h1>
-      <p class="lead reveal">Os melhores registros da pista, pelos fotógrafos oficiais da Boombay. Toque em uma foto para ampliar.</p>
+      <p class="lead reveal">Todas as fotos de cada edição, pelos fotógrafos oficiais da Boombay. Escolha a edição, filtre pelo fotógrafo e toque para ampliar.</p>
     </div>
   </section>
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="filters" id="filters" role="group" aria-label="Escolher álbum"></div>
-      <p class="album-meta" id="album-meta"></p>
+      <div class="filters" id="filters" role="group" aria-label="Escolher edição"></div>
+      <div class="fotografos" id="fotografos" role="group" aria-label="Filtrar por fotógrafo"></div>
+      <p class="album-meta" id="album-meta" aria-live="polite"></p>
       <div class="masonry" id="masonry"></div>
+      <button class="btn btn--ghost mais" id="mais" type="button" hidden>Carregar mais fotos</button>
     </div>
   </section>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -43,12 +45,11 @@
   </div>
 </main>
 
-<script src="assets/js/config.js?v=14"></script>
+<script src="assets/js/config.js?v=15"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/galeria-dados.js?v=14"></script>
-<script src="assets/js/fotos.js?v=14" defer></script>
-<script src="assets/js/main.js?v=14" defer></script>
+<script src="assets/js/fotos.js?v=15" defer></script>
+<script src="assets/js/main.js?v=15" defer></script>
 </body>
 </html>

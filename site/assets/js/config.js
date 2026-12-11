@@ -30,6 +30,13 @@ window.BOOMBAY = {
     reacaoRolagem: 0.15,
   },
 
+  /* ---------------- FOTOS ----------------
+     Endereço público do Cloudflare R2 onde ficam as fotos dos álbuns.
+     Os álbuns de cada edição são criados pela ferramenta ferramentas/fotos (veja o README). */
+  fotos: {
+    base: "https://pub-fe0d87bec7e547d7b4706730d6097a1c.r2.dev/fotos/",
+  },
+
   /* ---------------- ENVIO DOS FORMULÁRIOS ----------------
      URL do Google Apps Script que grava os cadastros na planilha
      (passo a passo em integracoes/google-planilha/README.md).
@@ -119,19 +126,19 @@ window.BOOMBAY = {
       titulo: "Boombay Interestelar", anos: "17 anos", data: "25 abr 2026",
       img: "assets/img/edicoes/hero3.webp", poster: "assets/img/edicoes/concept26.webp",
       texto: "Descoberto nas rotas interestelares, o Planeta Boombay é o ponto de encontro de naves de várias galáxias com uma missão: transformar minutos em memórias. Dance agora: o tempo não repete!",
-      album: "g17", video: "SD3Nf3gwwB0",
+      album: "17", video: "SD3Nf3gwwB0",
     },
     {
       titulo: "Boombay Dubai", anos: "16 anos", data: "22–23 mar 2025",
       img: "assets/img/edicoes/ed16b.webp",
       texto: "Inspirada no luxo, nas dunas douradas e no brilho de Dubai, uma fusão entre o Oriente e a energia hipnótica da música eletrônica, com cenografia espetacular e experiências imersivas.",
-      album: "g16", video: "QE2aKOe2_r8",
+      album: "16", video: "QE2aKOe2_r8",
     },
     {
       titulo: "Boombay Futurista", anos: "15 anos", data: "9 mar 2024",
       img: "assets/img/edicoes/ed15.webp",
       texto: "A edição histórica de 15 anos, com tema futurista e DJs renomados de todo o mundo. Os melhores momentos estão no aftermovie oficial.",
-      video: "B7E-ZRsMVwU",
+      album: "15", video: "B7E-ZRsMVwU",
     },
   ],
 
