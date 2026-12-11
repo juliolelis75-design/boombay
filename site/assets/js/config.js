@@ -146,7 +146,18 @@ window.BOOMBAY = {
      Cole o link de cada reel (no Instagram: ··· > Copiar link). Aparecem nesta
      ordem num carrossel e tocam no próprio site. Lista vazia mostra só o botão
      do Instagram. Ex: "https://www.instagram.com/reel/C1a2B3c4D5e/" */
-  reels: [],
+  reels: [
+    "https://www.instagram.com/reel/DdHtYhiOwA_/",
+    "https://www.instagram.com/reel/DaOjR5ChWK8/",
+    "https://www.instagram.com/reel/DZAdERcMiFx/",
+    "https://www.instagram.com/reel/DX4So3NSXKP/",
+    "https://www.instagram.com/reel/DXnDa90joE8/",
+    "https://www.instagram.com/reel/DXm_QqFhgLc/",
+    "https://www.instagram.com/reel/DXpRlV4kQcU/",
+    "https://www.instagram.com/reel/DXlySmnDZ1a/",
+    "https://www.instagram.com/reel/DXpTgRekWPC/",
+    "https://www.instagram.com/reel/DZuvmKbsReQ/",
+  ],
 
   /* ---------------- VÍDEOS (IDs do YouTube) ---------------- */
   videos: [ // o primeiro é o destaque (edição mais recente)
