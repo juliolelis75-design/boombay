@@ -674,8 +674,43 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
   .album-hero__title { font-size: clamp(26px, 9.2vw, 60px); }
 }
 
+/* ---------------- Reels do Instagram (página Vídeos) ---------------- */
+.reels { margin-top: clamp(70px, 9vw, 120px); }
+.reels[hidden], .cta[hidden] { display: none; }
+.reels__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.reels__ctrl { display: flex; align-items: center; gap: 10px; }
+.reels__nav { width: 50px; height: 50px; }
+.reels__nav--prev svg { transform: rotate(180deg); }
+.reels__nav:disabled { opacity: .3; pointer-events: none; }
+.reels.is-static .reels__nav, .reels.is-static .reels__bar { display: none; }
+.reels__track {
+  display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 8px; outline: none;
+}
+.reels__track::-webkit-scrollbar { display: none; }
+.reels__track:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); border-radius: 12px; }
+.reel { flex: 0 0 min(340px, 78vw); scroll-snap-align: start; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); }
+.reel blockquote.instagram-media { margin: 0 !important; padding: 0 !important; border: 0 !important; min-width: 0 !important; width: 100% !important; max-width: none !important; background: none !important; box-shadow: none !important; }
+.reel iframe.instagram-media { display: block; margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.reel__ph {
+  position: relative; display: grid; place-items: center; aspect-ratio: 9/16; color: var(--ink); isolation: isolate;
+  background: radial-gradient(120% 70% at 20% 0%, rgba(255,61,197,.45), transparent 60%), radial-gradient(120% 70% at 100% 100%, rgba(255,177,26,.4), transparent 60%), var(--bg-3);
+}
+.reel:has(.reel__ph) { background: var(--bg-3); }
+.reel__ph-ic { position: absolute; top: 18px; left: 18px; width: 26px; height: 26px; opacity: .85; }
+.reel__ph-ic svg, .reel__ph-play svg { width: 100%; height: 100%; }
+.reel__ph-play { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; padding: 24px 22px 24px 26px; background: rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.25); }
+.reel__ph-txt { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--muted); }
+.reels__bar { height: 3px; margin-top: 22px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.reels__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--grad, linear-gradient(90deg, var(--gold), var(--pink))); transition: width .2s linear; }
+
 /* ---------------- Ajustes finais para celular (precisam vir por último) ---------------- */
 @media (max-width: 600px) {
+  .reels__ctrl { width: 100%; }
+  .reels__nav { display: none; }
+  .reels__ctrl .btn { flex: 1; justify-content: center; }
+  .reels__head { margin-bottom: 22px; }
   /* Lineup: um artista por linha, bem legível */
   .lineup { container-type: inline-size; }
   .lineup__row { flex-direction: column; align-items: center; row-gap: .08em; margin-bottom: .5em; }

@@ -142,6 +142,12 @@ window.BOOMBAY = {
     },
   ],
 
+  /* ---------------- REELS DO INSTAGRAM (página Vídeos) ----------------
+     Cole o link de cada reel (no Instagram: ··· > Copiar link). Aparecem nesta
+     ordem num carrossel e tocam no próprio site. Lista vazia mostra só o botão
+     do Instagram. Ex: "https://www.instagram.com/reel/C1a2B3c4D5e/" */
+  reels: [],
+
   /* ---------------- VÍDEOS (IDs do YouTube) ---------------- */
   videos: [ // o primeiro é o destaque (edição mais recente)
     { id: "SD3Nf3gwwB0", titulo: "Aftermovie Boombay 17 Anos", sub: "2026 · Interestelar", destaque: true },

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
 </head>
 <body data-page="videos">
 <main>
@@ -31,7 +31,22 @@
     <div class="wrap">
       <div id="video-main" class="reveal"></div>
       <div class="video-grid video-grid--sm" id="video-grid" data-stagger></div>
-      <div class="cta reveal" style="margin-top:60px">
+      <div class="reels reveal" id="reels-box" hidden>
+        <div class="reels__head">
+          <div>
+            <span class="eyebrow">Mais conteúdo</span>
+            <h2 class="h-md" style="margin-top:16px">Bastidores e vídeos curtos<br>no nosso <span class="grad-text">Instagram</span></h2>
+          </div>
+          <div class="reels__ctrl">
+            <button class="icon-btn reels__nav reels__nav--prev" data-dir="-1" aria-label="Reels anteriores"></button>
+            <button class="icon-btn reels__nav" data-dir="1" aria-label="Próximos reels"></button>
+            <a class="btn btn--grad" id="ig-follow" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="reels__track" id="reels" tabindex="0" aria-label="Reels do Instagram"></div>
+        <div class="reels__bar" aria-hidden="true"><span id="reels-prog"></span></div>
+      </div>
+      <div class="cta reveal" id="ig-box" style="margin-top:60px">
         <span class="eyebrow">Mais conteúdo</span>
         <h2 class="h-md" style="margin:16px 0 26px">Bastidores e vídeos curtos<br>no nosso <span class="grad-text">Instagram</span></h2>
         <a class="btn btn--grad" data-magnetic id="ig-cta" target="_blank" rel="noopener"><span data-icon="ig"></span>@boombaybrasil</a>
@@ -40,11 +55,11 @@
   </section>
 </main>
 
-<script src="assets/js/config.js?v=17"></script>
+<script src="assets/js/config.js?v=18"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/videos.js?v=17" defer></script>
-<script src="assets/js/main.js?v=17" defer></script>
+<script src="assets/js/videos.js?v=18" defer></script>
+<script src="assets/js/main.js?v=18" defer></script>
 </body>
 </html>
