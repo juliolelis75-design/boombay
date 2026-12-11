@@ -31,12 +31,13 @@ window.BOOMBAY = {
   },
 
   /* ---------------- ENVIO DOS FORMULÁRIOS ----------------
-     Se preencher "endpoint" (Formspree, Google Apps Script, Make, etc.),
-     os formulários enviam um POST em JSON para lá.
+     URL do Google Apps Script que grava os cadastros na planilha
+     (passo a passo em integracoes/google-planilha/README.md).
+     Também aceita outro serviço que receba POST em JSON (Formspree, Make…).
      Se ficar vazio e houver WhatsApp acima, o formulário abre o WhatsApp
      da produção já com a mensagem preenchida. */
   formularios: {
-    endpoint: "", // TODO ex: "https://formspree.io/f/xxxxxx"
+    endpoint: "", // TODO ex: "https://script.google.com/macros/s/XXXXXXXX/exec"
   },
 
   /* ---------------- PRÓXIMA EDIÇÃO ---------------- */

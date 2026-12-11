@@ -356,14 +356,21 @@
   async function submitForm(form) {
     const tipo = form.dataset.form;
     const data = Object.fromEntries(new FormData(form).entries());
-    delete data.consent;
-    const payload = { tipo, edicao: C.evento.edicao, enviadoEm: new Date().toISOString(), ...data };
+    const consent = "consent" in data; delete data.consent;
+    const payload = { tipo, edicao: C.evento.edicao, enviadoEm: new Date().toISOString(), ...data, ...(consent ? { consent: true } : {}) };
     const btn = $('button[type="submit"]', form);
     btn && (btn.disabled = true);
     try {
       if (C.formularios.endpoint) {
-        const r = await fetch(C.formularios.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+        // Google Apps Script só aceita "text/plain" vindo de outro site (sem pré-verificação CORS)
+        const gas = /script\.google\.com/.test(C.formularios.endpoint);
+        const r = await fetch(C.formularios.endpoint, {
+          method: "POST",
+          headers: gas ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
         if (!r.ok) throw new Error("HTTP " + r.status);
+        if (gas) { const res = await r.json().catch(() => ({})); if (!res.ok) throw new Error(res.erro || "planilha recusou o envio"); }
         form.classList.add("is-sent");
       } else if (onlyDigits(C.contato.whatsapp)) {
         const linhas = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `• ${k}: ${v}`).join("\n");
@@ -401,6 +408,8 @@
     return ok;
   }
   window.BB.checks = {};
+  // campo invisível: pessoas não veem, robôs preenchem e o envio é descartado
+  $$("form[data-form]").forEach((f) => f.insertAdjacentHTML("afterbegin", '<input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'));
   document.addEventListener("submit", (e) => {
     const form = e.target.closest("form[data-form]"); if (!form) return;
     e.preventDefault();

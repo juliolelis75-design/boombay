@@ -35,7 +35,7 @@ Fotos: coloque os arquivos `.webp` em `site/assets/img/galeria/` e liste em `sit
 
 Em `config.js`:
 
-1. **`formularios.endpoint`**: URL de um serviço que recebe formulários (Formspree, Google Apps Script para salvar numa planilha, Make, etc.). O site envia os dados em JSON.
+1. **`formularios.endpoint`**: URL do Google Apps Script que grava cada cadastro numa planilha do Google (uma aba por formulário). Passo a passo em [`integracoes/google-planilha/README.md`](integracoes/google-planilha/README.md). Também aceita outros serviços que recebam JSON (Formspree, Make, etc.).
 2. **Sem endpoint, mas com `contato.whatsapp`**: o formulário abre o WhatsApp da produção com a mensagem já preenchida.
 3. **Sem nenhum dos dois**: modo demonstração (o formulário funciona, mas não envia para lugar nenhum).
 
