@@ -20,8 +20,20 @@
     $(".hd-y").textContent = parte({ year: "numeric" });
     $("#hero-date").setAttribute("aria-label", C.evento.dataTexto);
     const dia = parte({ weekday: "long" });
-    $("#hero-when").textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + (C.evento.horario ? " · " + C.evento.horario : "");
+    if (C.evento.horario) $("#hero-when").textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + " · " + C.evento.horario;
   } else $("#hero-date").hidden = true;
+  if (!$("#hero-when").textContent) $("#hero-when").remove();
+  if (C.evento.tema) $(".hero__info").insertAdjacentHTML("afterbegin", `<strong>${esc(C.evento.tema)}</strong>`);
+
+  /* ---------------- Bloco "em breve" (lineup, aniversariantes, comissários) ---------------- */
+  const igUser = "@" + (C.contato.instagram.match(/instagram\.com\/([^/?#]+)/) || [, "boombaybrasil"])[1];
+  const soon = (icon, titulo, texto) => `<div class="soon card card--glow">
+      <div class="bigicon">${icon}</div>
+      <span class="eyebrow">Em breve</span>
+      <h3 class="h-md">${titulo}</h3>
+      <p>${texto}</p>
+      <a class="btn btn--grad" href="${C.contato.instagram}" target="_blank" rel="noopener">${I.ig}Acompanhe ${esc(igUser)}</a>
+    </div>`;
   // garante que a data grande nunca passe da largura da tela (meses têm tamanhos diferentes)
   function fitDate() {
     const el = $("#hero-date"); if (el.hidden) return;
@@ -78,7 +90,8 @@
       $("#" + t.getAttribute("aria-controls")).hidden = !on;
     });
     movePill(btn);
-    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    // centraliza a aba na barra (só na horizontal, sem rolar a página)
+    tablist.scrollTo({ left: btn.offsetLeft - (tablist.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
     if (focus) btn.focus();
     onPanel(btn.dataset.tab);
     if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -100,34 +113,35 @@
     if (name === "info" && !opened.has("info")) {
       $("#map").innerHTML = `<iframe loading="lazy" title="Mapa: ${esc(C.evento.local)}" src="https://www.google.com/maps?q=${encodeURIComponent(C.evento.mapaBusca)}&output=embed"></iframe>`;
     }
-    if (name === "lineup" && hasGsap && !reduce && opened.size) {
+    if (name === "lineup" && hasGsap && !reduce && opened.size && $("#lineup-list .artist")) {
       gsap.from("#lineup-list .artist", { y: 40, opacity: 0, duration: .9, ease: "expo.out", stagger: .03 });
     }
     opened.add(name);
   }
 
   /* ---------------- Lineup ---------------- */
+  let fitArtists = () => {};
+  if (!C.lineup.anunciado) {
+    $("#p-lineup").innerHTML = soon(I.star, `Lineup <span class="grad-text">em breve</span>`,
+      `Os artistas da Boombay ${esc(C.evento.edicao)} serão revelados no nosso Instagram. Siga e ative as notificações para saber primeiro.`);
+  } else {
   const lu = $("#lineup-list");
   const rows = [1, 2, 3].map((n) => C.lineup.artistas.filter((a) => a.destaque === n)).filter((r) => r.length);
   lu.innerHTML = rows.map((r) => `<div class="lineup__row lineup__row--${r[0].destaque}">${r.map((a) =>
     `<span class="artist" ${a.foto ? `data-foto="${esc(a.foto)}"` : ""}>${esc(a.nome)}${a.pais ? `<sup>${esc(a.pais)}</sup>` : ""}</span>`).join("")}</div>`).join("")
     + `<p class="lineup__note">Lineup sujeito a alterações. Novos artistas serão anunciados no <a href="${C.contato.instagram}" target="_blank" rel="noopener" style="color:var(--gold)">@boombaybrasil</a>.</p>`;
   // nomes longos encolhem só o necessário para caber na largura (importante no celular)
-  function fitArtists() {
+  fitArtists = () => {
     const max = lu.clientWidth;
     $$(".artist", lu).forEach((a) => {
       a.style.fontSize = "";
       const w = a.scrollWidth;
       if (max && w > max) a.style.fontSize = (max / w * 0.97).toFixed(3) + "em";
     });
-  }
+  };
   fitArtists();
   addEventListener("resize", fitArtists);
   if (document.fonts) document.fonts.ready.then(fitArtists);
-  if (!C.lineup.anunciado) {
-    lu.classList.add("is-locked");
-    lu.insertAdjacentHTML("beforeend", `<div class="lineup__lock"><span class="eyebrow" style="justify-content:center">Em breve</span><p class="h-md">Revelação do <span class="grad-text">lineup</span></p><a class="btn btn--grad" href="#novidades" style="justify-self:center">Quero ser avisado</a></div>`);
-  }
   if (hasGsap && !reduce) {
     $$(".lineup__row", lu).forEach((row, i) => {
       gsap.from($$(".artist", row), {
@@ -137,7 +151,7 @@
     });
   }
   // Foto que segue o cursor ao passar sobre o artista
-  if (fine && C.lineup.anunciado) {
+  if (fine) {
     const fl = $(".lineup__float"), img = $("img", fl);
     const qx = hasGsap ? gsap.quickTo(fl, "x", { duration: .5, ease: "power3" }) : (v) => (fl.style.left = v + "px");
     const qy = hasGsap ? gsap.quickTo(fl, "y", { duration: .5, ease: "power3" }) : (v) => (fl.style.top = v + "px");
@@ -149,8 +163,14 @@
     });
     lu.addEventListener("pointerleave", () => fl.classList.remove("is-on"));
   }
+  }
 
-  /* ---------------- Aniversariantes: validação da data ---------------- */
+  /* ---------------- Aniversariantes ---------------- */
+  if (!C.aniversario.cadastroAberto) {
+    $("#p-aniversario").innerHTML = soon(I.cake, `Cadastro de aniversariantes <span class="grad-text">em breve</span>`,
+      `Faz aniversário perto da festa? O cadastro abre em breve. Fique de olho no nosso Instagram para não perder a data.`);
+  }
+  // validação da data de nascimento
   window.BB.checks.aniversario = (v) => {
     if (!v || isNaN(eventDate)) return "";
     const nasc = new Date(v + "T12:00:00");
@@ -178,8 +198,15 @@
         ${actions(e, `Olá! Vi no site da Boombay a excursão de ${e.cidade} para a Boombay ${C.evento.edicao}.`)}
       </div>`).join("") : `<div class="empty">Ainda não há excursão autorizada saindo de “${esc(q)}”.<br>Que tal organizar uma? Use o formulário ao lado.</div>`;
   }
-  renderExc();
-  $("#exc-busca").addEventListener("input", (e) => renderExc(e.target.value));
+  if (C.excursoes.length) {
+    renderExc();
+    $("#exc-busca").addEventListener("input", (e) => renderExc(e.target.value));
+  } else {
+    const g = $("#p-excursoes .grid-2");
+    g.firstElementChild.remove();
+    g.classList.add("grid-solo");
+    $("#p-excursoes h3").textContent = "Cadastro de excursões aberto";
+  }
 
   /* ---------------- Comissários (com verificação) ---------------- */
   function renderCom(q = "") {
@@ -199,8 +226,13 @@
       else if (!list.length) { box.classList.add("is-bad"); box.innerHTML = `<b>Não encontrado na lista oficial.</b> Não compre com “${esc(q)}”. Em caso de dúvida, chame a produção pelo <a href="${C.contato.instagram}" target="_blank" rel="noopener" style="text-decoration:underline">Instagram</a>.`; }
     }
   }
-  renderCom();
-  $("#com-busca").addEventListener("input", (e) => renderCom(e.target.value));
+  if (C.comissarios.length) {
+    renderCom();
+    $("#com-busca").addEventListener("input", (e) => renderCom(e.target.value));
+  } else {
+    $("#p-comissarios .grid-2").firstElementChild.outerHTML = soon(I.shield, `Lista de comissários <span class="grad-text">em breve</span>`,
+      `A lista oficial de comissários autorizados será publicada aqui. Até lá, compre só pelos canais oficiais da Boombay e desconfie de vendas fora deles.`);
+  }
 
   /* ---------------- FAQ ---------------- */
   $("#faq").innerHTML = C.faq.map((f, i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join("");
@@ -231,15 +263,16 @@
   }
 
   /* ---------------- Números ---------------- */
-  const anos = (isNaN(eventDate) ? new Date().getFullYear() : eventDate.getFullYear()) - C.historia.desde;
-  const stats = [
-    { n: anos, label: "anos de história" },
-    { n: C.historia.desde, from: C.historia.desde - 15, raw: 1, label: "primeira edição" },
-  ];
-  if (C.historia.publico) stats.push({ n: C.historia.publico, suffix: "+", label: "pessoas na pista" });
-  if (C.historia.seguidores) stats.push({ n: C.historia.seguidores, suffix: "+", label: "seguidores" });
-  $("#stats").innerHTML = stats.map((s) => `<div class="stat"><b data-count="${s.n}" ${s.from ? `data-from="${s.from}"` : ""} ${s.raw ? "data-raw" : ""} ${s.suffix ? `data-suffix="${s.suffix}"` : ""}>${s.n}</b><span>${s.label}</span></div>`).join("")
-    + `<div class="stat"><b class="grad-text">MG</b><span>Betim · Minas Gerais</span></div>`;
+  const stats = [];
+  if (C.historia.publico) stats.push({ n: C.historia.publico, label: "Público presente" });
+  if (C.historia.seguidores) stats.push({ n: C.historia.seguidores, label: "Seguidores nas redes sociais" });
+  const fmtN = (n) => n.toLocaleString("pt-BR") + "+";
+  $("#stats").innerHTML = stats.map((s) => `<div class="stat"><b data-count="${s.n}" data-suffix="+">${fmtN(s.n)}</b><span>${s.label}</span></div>`).join("");
+  const redes = [
+    ["instagram", "Instagram", I.ig], ["facebook", "Facebook", I.fb], ["youtube", "YouTube", I.yt],
+  ].filter(([k]) => C.contato[k]);
+  $("#social-links").innerHTML = redes.map(([k, nome, ic]) =>
+    `<a href="${esc(C.contato[k])}" target="_blank" rel="noopener" aria-label="Boombay no ${nome}">${ic}<b>${nome}</b></a>`).join("");
 
   /* ---------------- Edições ---------------- */
   $("#timeline").innerHTML = C.edicoes.map((e, i) => `<a class="edition" href="eventos.html#edicao-${i}">
@@ -248,8 +281,10 @@
     </a>`).join("");
 
   /* ---------------- Aftermovie ---------------- */
+  const ytCard = (x, cls = "") => `<button class="yt ${cls}" data-id="${esc(x.id)}" aria-label="Assistir: ${esc(x.titulo)}"><span class="yt__cap"><b>${esc(x.titulo)}</b><span>${esc(x.sub || "")}</span></span></button>`;
   const v = C.videos.find((x) => x.destaque) || C.videos[0];
-  if (v) $("#aftermovie").innerHTML = `<button class="yt" data-id="${esc(v.id)}" aria-label="Assistir: ${esc(v.titulo)}"><span class="yt__cap"><b>${esc(v.titulo)}</b><span>${esc(v.sub || "")}</span></span></button>`;
+  if (v) $("#aftermovie").innerHTML = ytCard(v);
+  $("#aftermovie-more").innerHTML = C.videos.filter((x) => x !== v).map((x) => ytCard(x, "yt--sm")).join("");
 
   /* ---------------- Aba inicial (via link do rodapé ou #hash) ---------------- */
   let first = "lineup";

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
   <link rel="preload" as="image" href="assets/img/edicoes/hero3.webp">
 </head>
 <body data-page="home">
@@ -49,7 +49,6 @@
       <div class="hero__bottom">
         <div>
           <div class="hero__info">
-            <strong data-bind="evento.tema"></strong>
             <span class="hero__when" id="hero-when"></span>
             <span class="hero__place"><span data-icon="pin"></span><span><span data-bind="evento.local"></span><span class="hero__addr"> · <span data-bind="evento.endereco"></span></span></span></span>
           </div>
@@ -146,7 +145,7 @@
           <div class="card card--glow">
             <div class="bigicon" data-icon="bus"></div>
             <h3>Organize uma excursão</h3>
-            <p>Leva uma galera da sua cidade? Cadastre sua excursão para virar parceiro oficial e aparecer nesta lista.</p>
+            <p>Leva uma galera da sua cidade? Cadastre sua excursão para virar parceira oficial da Boombay. A produção entra em contato pelo seu WhatsApp.</p>
             <form class="form" data-form="excursao" novalidate>
               <div class="field"><input name="nome" id="ex-nome" placeholder=" " required autocomplete="name"><label for="ex-nome">Seu nome</label></div>
               <div class="form__row">
@@ -232,15 +231,17 @@
   <!-- ================= HISTÓRIA ================= -->
   <section class="section" id="historia">
     <div class="wrap story">
-      <div class="story__media reveal">
-        <img src="assets/img/galeria/g17_03.webp" alt="Público dançando em frente ao palco da Boombay" data-speed="-0.15" loading="lazy">
-        <span class="story__year">2009</span>
-      </div>
       <div>
         <span class="eyebrow">Nossa história</span>
         <p class="big-quote" data-split>Desde 2009 o ponto de encontro de quem busca <span class="hl">diversão, alegria</span> e boa música em Minas.</p>
         <p class="lead reveal">A Boombay nasceu para transformar a cena eletrônica mineira e virou um espaço de união e celebração, onde todo mundo se conecta pela energia positiva da pista. São mais de 18 anos levando psytrance e entretenimento para o público mineiro.</p>
-        <div class="stats" id="stats" data-stagger></div>
+      </div>
+      <div class="story__side">
+        <div class="stats stats--big" id="stats" data-stagger></div>
+        <div class="story__social reveal">
+          <span class="eyebrow">Siga a Boombay</span>
+          <div class="social-links" id="social-links"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -260,10 +261,11 @@
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="section__head">
-        <span class="eyebrow">Aftermovie</span>
+        <span class="eyebrow">Aftermovies</span>
         <h2 class="h-lg" data-split>Aperte o <span class="grad-text">play</span></h2>
       </div>
       <div class="reveal" id="aftermovie"></div>
+      <div class="video-grid video-grid--sm" id="aftermovie-more" data-stagger></div>
     </div>
   </section>
 
@@ -286,11 +288,11 @@
 
 </main>
 
-<script src="assets/js/config.js?v=10"></script>
+<script src="assets/js/config.js?v=11"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js?v=10" defer></script>
-<script src="assets/js/main.js?v=10" defer></script>
+<script src="assets/js/home.js?v=11" defer></script>
+<script src="assets/js/main.js?v=11" defer></script>
 </body>
 </html>
