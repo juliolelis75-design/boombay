@@ -3,3 +3,8 @@ Thumbs.db
 .env
 node_modules/
 __pycache__/
+
+# fotos: credenciais e arquivos convertidos (nunca enviar)
+ferramentas/fotos/.env
+.fotos-saida/
+__pycache__/
