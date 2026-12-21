@@ -18,7 +18,10 @@
   function renderIngressos() {
     const aberto = C.vendasAbertas(), antes = antesDaAbertura();
     const hb = $("#hero-ingressos");
-    if (aberto) { hb.href = link; hb.target = "_blank"; hb.rel = "noopener"; hb.innerHTML = `${I.ticket}Comprar ingresso`; }
+    if (aberto) {
+      hb.href = link; hb.target = "_blank"; hb.rel = "noopener"; hb.innerHTML = `${I.ticket}Comprar ingresso`;
+      $$(".header__cta .btn").forEach((a) => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
+    }
     else { hb.href = "#ingressos"; hb.removeAttribute("target"); hb.innerHTML = `${I.ticket}Garanta seu ingresso`; }
 
     const box = $("#ingressos"); if (!box) return;

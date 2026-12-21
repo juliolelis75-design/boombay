@@ -59,7 +59,7 @@ window.BOOMBAY = {
     local: "Fazenda Vargem dos Coqueiros",
     endereco: "Rua Charneca, 6273 — Charneca, Betim · MG",
     mapaBusca: "Fazenda Vargem dos Coqueiros, Rua Charneca, 6273, Betim, MG",
-    ingressos: "",                             // TODO link da página de venda na Zig (zig.tickets/...)
+    ingressos: "https://zig.tickets/eventos/boombay", // página de venda na Zig
     classificacao: "Proibido para menores de 18 anos",
   },
 
