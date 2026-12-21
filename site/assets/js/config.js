@@ -72,7 +72,7 @@ window.BOOMBAY = {
     abertura: "2026-12-23T12:00:00-03:00",     // 23/12 às 12h (Brasília)
     aberturaTexto: "23 de dezembro, às 12h",
     lotes: [
-      { nome: "Lote promocional", tipo: "Meia-entrada · Social", preco: "", taxa: "", status: "aberto" },
+      { nome: "Lote promocional", tipo: "", preco: "", taxa: "", status: "aberto" },
     ],
   },
 
