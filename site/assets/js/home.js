@@ -6,10 +6,67 @@
   const hasGsap = !!window.gsap;
   const eventDate = new Date(C.evento.data);
 
-  /* ---------------- Botão de ingressos do hero ---------------- */
-  const hb = $("#hero-ingressos");
-  if (C.evento.ingressos) { hb.href = C.evento.ingressos; hb.target = "_blank"; hb.rel = "noopener"; hb.innerHTML = `${I.ticket}Comprar ingresso`; }
-  else { hb.href = "#novidades"; hb.innerHTML = `${I.ticket}Avise-me dos ingressos`; }
+  /* ---------------- Ingressos: botão do hero + bloco de lotes ----------------
+     Antes da abertura: contagem regressiva. Na hora da abertura tudo vira "Comprar" sozinho. */
+  const V = C.vendas || {}, abre = new Date(V.abertura), link = C.evento.ingressos;
+  const antesDaAbertura = () => !isNaN(abre) && Date.now() < abre;
+  const reais = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const diaMes = isNaN(abre) ? "" : new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }).format(abre);
+  const hora = isNaN(abre) ? "" : new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "numeric" }).format(abre).replace(/\D/g, "") + "h";
+  const comprar = (txt, cls = "btn btn--grad") => `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener">${I.ticket}${txt}</a>`;
+
+  function renderIngressos() {
+    const aberto = C.vendasAbertas(), antes = antesDaAbertura();
+    const hb = $("#hero-ingressos");
+    if (aberto) { hb.href = link; hb.target = "_blank"; hb.rel = "noopener"; hb.innerHTML = `${I.ticket}Comprar ingresso`; }
+    else { hb.href = "#ingressos"; hb.removeAttribute("target"); hb.innerHTML = `${I.ticket}Garanta seu ingresso`; }
+
+    const box = $("#ingressos"); if (!box) return;
+    const dia = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long" }).format(eventDate);
+    $("#tk-info").textContent = `${dia.charAt(0).toUpperCase() + dia.slice(1)}, ${C.evento.dataTexto} · Betim/MG`;
+    $("#tk-status").innerHTML = aberto ? "<i></i>Vendas abertas" : antes ? `<i class="espera"></i>Abertura ${esc(diaMes)} · ${esc(hora)}` : `<i class="espera"></i>Ingressos em breve`;
+    $("#tk-bar").hidden = !antes;
+    if (antes) $("#tk-quando").textContent = V.aberturaTexto ? `Abertura oficial: ${V.aberturaTexto}` : "";
+
+    const lotes = V.lotes || [];
+    const ul = $("#tk-lotes");
+    ul.classList.toggle("lotes--um", lotes.length === 1);
+    ul.innerHTML = lotes.map((l) => {
+      let st = l.status;
+      const prox = st === "aberto" && !aberto;          // ainda não abriu (ou falta o link)
+      const cls = st === "esgotado" ? "lote--off" : st === "breve" ? "lote--soon" : "lote--atual";
+      const tag = st === "esgotado" ? `<span class="tag tag--off">Esgotado</span>`
+        : st === "breve" ? `<span class="tag tag--soon">Em breve</span>`
+        : prox ? `<span class="tag tag--soon">${antes && diaMes ? "Abre " + esc(diaMes) : "Em breve"}</span>`
+        : `<span class="tag tag--hot">À venda</span>`;
+      return `<article class="lote ${cls}">
+          <div class="lote__top"><span class="lote__nome">${esc(l.nome)}</span>${tag}</div>
+          ${l.tipo ? `<p class="lote__tipo">${esc(l.tipo)}</p>` : ""}
+          <div class="lote__preco">${reais(l.preco)}${l.taxa ? `<small>${esc(l.taxa)}</small>` : ""}</div>
+          ${st === "aberto" && aberto ? comprar("Comprar agora") : ""}
+        </article>`;
+    }).join("");
+
+    $("#tk-cta").innerHTML = `<p>${I.shield}Venda oficial e segura pela Zig. Desconfie de links de outros sites.</p>`
+      + (aberto ? comprar("Comprar ingresso") : `<a class="btn btn--ghost" href="#novidades">${I.ticket}Avise-me na abertura</a>`);
+  }
+  renderIngressos();
+
+  // contagem até a abertura das vendas; ao zerar, o bloco vira "Comprar"
+  if (antesDaAbertura()) {
+    const tk = Object.fromEntries($$("[data-tk]").map((el) => [el.dataset.tk, el]));
+    const p2 = (n) => String(n).padStart(2, "0");
+    const passo = () => {
+      let s = Math.max(0, Math.ceil((abre - Date.now()) / 1000));
+      if (!s) { clearInterval(t); renderIngressos(); return; }
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      tk.d.textContent = p2(d); tk.h.textContent = p2(h); tk.m.textContent = p2(m); tk.s.textContent = p2(s);
+    };
+    const t = setInterval(passo, 1000);
+    passo();
+  }
 
   /* ---------------- Data grande do banner: 17 — ABRIL — 2027 ---------------- */
   if (!isNaN(eventDate)) {

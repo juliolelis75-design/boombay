@@ -59,8 +59,21 @@ window.BOOMBAY = {
     local: "Fazenda Vargem dos Coqueiros",
     endereco: "Rua Charneca, 6273 — Charneca, Betim · MG",
     mapaBusca: "Fazenda Vargem dos Coqueiros, Rua Charneca, 6273, Betim, MG",
-    ingressos: "",                             // TODO link da bilheteria
+    ingressos: "",                             // TODO link da página de venda na Zig (zig.tickets/...)
     classificacao: "Proibido para menores de 18 anos",
+  },
+
+  /* ---------------- VENDA DE INGRESSOS (Zig) ----------------
+     Antes da abertura o site mostra a contagem regressiva; na hora certa
+     os botões viram "Comprar ingresso" sozinhos (se o link acima estiver preenchido).
+     status de cada lote: "aberto" (à venda) · "esgotado" · "breve" (ainda não abriu)
+     preco em reais, só números (ex: 110 ou 132.5). taxa: texto curto, ex "+ taxa" (vazio = não aparece). */
+  vendas: {
+    abertura: "2026-12-23T12:00:00-03:00",     // 23/12 às 12h (Brasília)
+    aberturaTexto: "23 de dezembro, às 12h",
+    lotes: [
+      { nome: "Lote promocional", tipo: "Meia-entrada · Social", preco: 110, taxa: "", status: "aberto" },
+    ],
   },
 
   /* ---------------- LINEUP ----------------
@@ -166,4 +179,10 @@ window.BOOMBAY = {
     { id: "B7E-ZRsMVwU", titulo: "Aftermovie Boombay 15 Anos", sub: "2024 · Futurista · Film by 3 Vision Film" },
     { id: "gmna_jG94Vs", titulo: "Aftermovie Boombay 14 Anos", sub: "2023" },
   ],
+};
+
+/* Vendas abertas = já passou do horário de abertura E o link da Zig está preenchido */
+window.BOOMBAY.vendasAbertas = function () {
+  const C = window.BOOMBAY, abre = new Date((C.vendas || {}).abertura);
+  return !!C.evento.ingressos && (isNaN(abre) || Date.now() >= abre);
 };

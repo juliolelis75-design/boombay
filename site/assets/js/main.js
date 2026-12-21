@@ -60,8 +60,9 @@
       <a href="${C.contato.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${I.yt}</a>
       <a href="${C.contato.x}" target="_blank" rel="noopener" aria-label="X (Twitter)">${I.x}</a>
     </div>`;
-  const ticketHref = C.evento.ingressos || "index.html#proxima";
-  const ticketLabel = C.evento.ingressos ? "Ingressos" : "Próxima edição";
+  const vendas = C.vendasAbertas();
+  const ticketHref = vendas ? C.evento.ingressos : "index.html#ingressos";
+  const ticketLabel = "Ingressos";
 
   document.body.insertAdjacentHTML("afterbegin", `
     <canvas id="stars" aria-hidden="true"></canvas>
@@ -71,7 +72,7 @@
         <a class="header__logo" href="index.html" aria-label="Boombay — início"><img src="assets/img/logo.webp" alt="Boombay" width="1200" height="455"></a>
         <nav class="nav" aria-label="Principal">${links.map(([k, h, t]) => `<a href="${h}"${cur(k)}>${t}</a>`).join("")}</nav>
         <div class="header__cta">
-          <a class="btn btn--grad btn--sm" data-magnetic href="${ticketHref}" ${C.evento.ingressos ? 'target="_blank" rel="noopener"' : ""}>${I.ticket}${ticketLabel}</a>
+          <a class="btn btn--grad btn--sm" data-magnetic href="${ticketHref}" ${vendas ? 'target="_blank" rel="noopener"' : ""}>${I.ticket}${ticketLabel}</a>
           <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
         </div>
       </div>

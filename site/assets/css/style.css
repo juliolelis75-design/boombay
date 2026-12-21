@@ -705,6 +705,71 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .reels__bar { height: 3px; margin-top: 22px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
 .reels__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--grad, linear-gradient(90deg, var(--gold), var(--pink))); transition: width .2s linear; }
 
+/* ---------------- Ingressos (lotes da Zig) ---------------- */
+.tk { position: relative; overflow: hidden; isolation: isolate; }
+.tk__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,61,203,.22), transparent); filter: blur(20px); z-index: -1; pointer-events: none; }
+.tk__glow--2 { inset: auto auto -30% -20%; background: radial-gradient(closest-side, rgba(255,194,26,.14), transparent); }
+.tk__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-bottom: 34px; }
+.tk__info { color: var(--muted); margin: 14px 0 0; font-size: 17px; }
+.tk__live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+.tk__live i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: tkPulse 1.8s infinite; }
+.tk__live i.espera { background: var(--gold); animation: none; }
+@keyframes tkPulse { 0% { box-shadow: 0 0 0 0 rgba(200,255,61,.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(200,255,61,0); } }
+.tk__bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.tk__bar[hidden] { display: none; }
+.tk__quando { margin: 0; color: var(--muted); font-size: 15px; }
+.tk .cd { display: flex; align-items: center; gap: 14px; }
+.tk .cd__lbl { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.tk .cd__n { display: flex; gap: 6px; }
+.tk .cd__n > span { min-width: 58px; text-align: center; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--line); line-height: 1.1; }
+.tk .cd__n b { display: block; font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
+.tk .cd__n small { display: block; font: 500 10px var(--body); color: var(--faint); letter-spacing: .1em; margin-top: 2px; }
+.lotes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.lote { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid var(--line); min-height: 220px; }
+.lote__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lote__nome { font: 700 15px var(--body); letter-spacing: .02em; }
+.lote__tipo { margin: -6px 0 0; font-size: 14px; color: var(--muted); }
+.lote .tag { font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.tag--off { background: rgba(255,255,255,.08); color: var(--faint); }
+.tag--hot { background: var(--grad); color: #160900; }
+.tag--soon { border: 1px solid var(--line); color: var(--gold); }
+.lote__preco { margin-top: auto; font: 800 clamp(30px, 3vw, 40px) var(--display); letter-spacing: -.03em; line-height: 1; }
+.lote__preco small { font: 500 14px var(--body); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.lote--off { opacity: .55; }
+.lote--off .lote__preco { text-decoration: line-through; text-decoration-thickness: 3px; color: var(--faint); }
+.lote--atual { background: linear-gradient(180deg, rgba(255,61,203,.14), rgba(255,194,26,.05)); border-color: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,140,60,.75), 0 30px 70px -40px rgba(255,61,203,.8); }
+.lote--atual .btn { width: 100%; justify-content: center; }
+.lote--soon .lote__preco { color: var(--muted); }
+/* um lote só: cartão largo */
+.lotes--um { grid-template-columns: 1fr; }
+.lotes--um .lote { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "top preco btn" "tipo preco btn"; align-items: center; column-gap: 40px; row-gap: 8px; min-height: 0; padding: 30px 34px; }
+.lotes--um .lote__top { grid-area: top; justify-content: flex-start; gap: 14px; }
+.lotes--um .lote__nome { font: 800 clamp(20px, 2.2vw, 28px) var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.lotes--um .lote__tipo { grid-area: tipo; margin: 0; font-size: 16px; }
+.lotes--um .lote__preco { grid-area: preco; margin: 0; font-size: clamp(40px, 5vw, 64px); }
+.lotes--um .lote .btn { grid-area: btn; width: auto; padding-inline: 30px; }
+.tk__cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding: 20px 26px; border-radius: var(--radius); background: var(--bg-3); border: 1px solid var(--line); }
+.tk__cta p { margin: 0; color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.tk__cta p svg { width: 18px; height: 18px; color: var(--lime); flex: none; }
+.tk__cta .btn { padding-inline: 30px; }
+@media (max-width: 1000px) { .lotes { grid-template-columns: repeat(2, 1fr); } .lotes--um { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .tk__head { margin-bottom: 24px; }
+  .tk__bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .tk .cd { justify-content: space-between; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .tk .cd__lbl { font-size: 11px; max-width: 80px; line-height: 1.3; }
+  .tk .cd__n > span { min-width: 48px; padding: 7px 4px; }
+  .tk .cd__n b { font-size: 18px; }
+  .tk__quando { font-size: 14px; text-align: center; }
+  .lotes { grid-template-columns: 1fr; gap: 10px; }
+  .lote { min-height: 0; padding: 20px; }
+  .lotes--um .lote { grid-template-columns: 1fr auto; grid-template-areas: "top top" "tipo tipo" "preco preco" "btn btn"; padding: 24px 20px; row-gap: 12px; }
+  .lotes--um .lote__preco { margin-top: 6px; }
+  .lotes--um .lote .btn { width: 100%; justify-content: center; }
+  .tk__cta { flex-direction: column; align-items: stretch; padding: 18px; }
+  .tk__cta .btn { justify-content: center; }
+}
+
 /* ---------------- Ajustes finais para celular (precisam vir por último) ---------------- */
 @media (max-width: 600px) {
   .reels__ctrl { width: 100%; }

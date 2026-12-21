@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
   <link rel="preload" as="image" href="assets/img/edicoes/hero3.webp">
 </head>
 <body data-page="home">
@@ -78,6 +78,30 @@
       <div class="marquee__item"><span>Feel the vibe</span><svg class="star" viewBox="0 0 24 24" fill="#ffc21a"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="o">Psytrance</span><svg class="star" viewBox="0 0 24 24" fill="#ff3dcb"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span>Open air</span><svg class="star" viewBox="0 0 24 24" fill="#2ef2e2"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="o">Minas Gerais</span><svg class="star" viewBox="0 0 24 24" fill="#c8ff3d"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></div>
     </div>
   </div>
+
+  <!-- ================= INGRESSOS (lotes em assets/js/config.js → vendas) ================= -->
+  <section class="section tk" id="ingressos">
+    <div class="tk__glow" aria-hidden="true"></div><div class="tk__glow tk__glow--2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="tk__head">
+        <div>
+          <span class="eyebrow">Ingressos · Boombay <span data-bind="evento.edicao"></span></span>
+          <h2 class="h-lg" data-split style="margin-top:16px">Garanta o <span class="grad-text">seu</span></h2>
+          <p class="tk__info" id="tk-info"></p>
+        </div>
+        <span class="tk__live" id="tk-status"></span>
+      </div>
+      <div class="tk__bar" id="tk-bar" hidden>
+        <div class="cd" aria-live="off">
+          <span class="cd__lbl">Vendas abrem em</span>
+          <span class="cd__n"><span><b data-tk="d">00</b><small>DIAS</small></span><span><b data-tk="h">00</b><small>HRS</small></span><span><b data-tk="m">00</b><small>MIN</small></span><span><b data-tk="s">00</b><small>SEG</small></span></span>
+        </div>
+        <p class="tk__quando" id="tk-quando"></p>
+      </div>
+      <div class="lotes" id="tk-lotes"></div>
+      <div class="tk__cta" id="tk-cta"></div>
+    </div>
+  </section>
 
   <!-- ================= HUB DA PRÓXIMA EDIÇÃO ================= -->
   <section class="section hub" id="proxima">
@@ -292,11 +316,11 @@
 
 </main>
 
-<script src="assets/js/config.js?v=20"></script>
+<script src="assets/js/config.js?v=21"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js?v=20" defer></script>
-<script src="assets/js/main.js?v=20" defer></script>
+<script src="assets/js/home.js?v=21" defer></script>
+<script src="assets/js/main.js?v=21" defer></script>
 </body>
 </html>

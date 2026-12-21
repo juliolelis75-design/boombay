@@ -15,7 +15,7 @@
       <h2 class="h-md">Boombay ${esc(E.edicao)}<br><span class="grad-text">${esc(E.tema)}</span></h2>
       <p class="lead" style="margin:0">${esc(E.chamada)} ${esc(E.local)}, ${esc(E.endereco)}.</p>
       <div class="hero__actions" style="margin-top:6px">
-        ${E.ingressos ? `<a class="btn btn--grad" href="${esc(E.ingressos)}" target="_blank" rel="noopener">${I.ticket}Comprar ingresso</a>` : `<a class="btn btn--grad" href="index.html#novidades">${I.ticket}Avise-me dos ingressos</a>`}
+        ${C.vendasAbertas() ? `<a class="btn btn--grad" href="${esc(E.ingressos)}" target="_blank" rel="noopener">${I.ticket}Comprar ingresso</a>` : `<a class="btn btn--grad" href="index.html#ingressos">${I.ticket}Ingressos</a>`}
         <a class="btn btn--ghost" href="index.html#lineup">Ver lineup</a>
       </div>
     </div>`;
