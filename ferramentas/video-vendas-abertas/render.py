@@ -15,9 +15,12 @@ FOTOS = {"000": "17/phill-s/foto-1", "072": "16/phill-s/foto-1", "025": "17/gmzk
          "001": "17/phill-s/foto-34", "102": "16/phill-s/foto-931", "044": "17/revista-tribus/boombay26-0430-1",
          "096": "16/phill-s/foto-745", "017": "17/gmzk-photo/gmzk2658", "002": "17/phill-s/foto-67",
          "117": "16/phill-s/foto-1397", "088": "16/phill-s/foto-497", "097": "16/phill-s/foto-776", "074": "16/phill-s/foto-63"}
-W, H, FPS, DUR = 1080, 1920, 30, 20.0
+W, H, FPS, DUR = 1080, 1920, 30, 30.0
 CREME = (243, 222, 198)
 CREME_ESC = (214, 184, 158)
+OURO = (255, 194, 26)
+# margens seguras dos Stories: topo e base ficam cobertos pela barra do perfil e pela de resposta
+TOPO, BASE_SEGURA = 290, 1920 - 330
 UNB = AQUI + "fontes/Unbounded.ttf"
 SPG = AQUI + "fontes/SpaceGrotesk.ttf"
 
@@ -57,14 +60,14 @@ def granulado(im, dens=0.22, seed=7):
 
 def camadas():
     cs = []
-    # logo + 18 ANOS
-    lg = Image.open(LOGO).convert("RGBA")
-    lw = 500
-    lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
-    y_logo = 250
-    cs.append(dict(img=lg, x=(W - lw) // 2, y=y_logo, t=0.35))
+    # logo BOOMBAY vazado (fonte do site, contorno dourado) + 18 ANOS
+    lg = texto_espacado("BOOMBAY", fonte(UNB, 100, "Black"), 2, cor=OURO, contorno=3)
+    escala = 600 / lg.width
+    lg = texto_espacado("BOOMBAY", fonte(UNB, int(100 * escala), "Black"), 2, cor=OURO, contorno=3)
+    y_logo = TOPO
+    cs.append(dict(img=lg, x=(W - lg.width) // 2, y=y_logo, t=0.35))
     anos = texto_espacado("18 ANOS", fonte(UNB, 34, "SemiBold"), 20)
-    cs.append(dict(img=anos, x=(W - anos.width) // 2, y=y_logo + lg.height + 22, t=0.65))
+    cs.append(dict(img=anos, x=(W - anos.width) // 2, y=y_logo + lg.height + 26, t=0.65))
     # VENDAS / ABERTAS — grande, terminando logo acima do meio
     fb = fonte(UNB, 100, "ExtraBold")
     escala = 960 / fb.getlength("ABERTAS")
@@ -83,7 +86,7 @@ def camadas():
     # rodapé
     f1 = texto_espacado("BETIM, MINAS GERAIS", fonte(UNB, 30, "SemiBold"), 7)
     f2 = texto_espacado("24 · 04 · 2027", fonte(UNB, 66, "Bold"), 4, contorno=3)
-    yb = 1690
+    yb = BASE_SEGURA
     cs.append(dict(img=f1, x=(W - f1.width) // 2, y=yb - f2.height - 26 - f1.height, t=1.85))
     cs.append(dict(img=f2, x=(W - f2.width) // 2, y=yb - f2.height, t=2.05))
     return cs
