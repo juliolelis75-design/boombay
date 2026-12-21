@@ -102,3 +102,10 @@ Tons quentes e "lavados", com pouco contraste, estilo filme:
 | House melódico ("sunrise") | Uma faixa de psytrance/progressive com introdução melódica que cresça ao longo dos 20 s |
 
 Na legenda, a mesma estrutura: **Vendas abertas** → emoção → **Importante** (lote/valor promocional) → **Novidade** → link na bio → "1º lote limitado".
+
+## Versão Boombay (rascunho feito em 21/12/2026)
+
+- Ferramenta: `ferramentas/video-vendas-abertas/render.py` (`python3 render.py video`)
+- Fundo provisório: 13 fotos dos álbuns 16 e 17 Anos (aérea na abertura, depois estrutura e galera, cortes a cada 1,25 s)
+- Textos: logo + "18 ANOS", "VENDAS / ABERTAS" (Unbounded ExtraBold, creme granulado), "BOOMBAY.COM.BR" (Space Grotesk, espaçado), "BETIM, MINAS GERAIS" + "24 · 04 · 2027" vazado
+- Para a versão final: trocar as fotos pelos trechos de drone e estrutura dos aftermovies 2025 e 2026 (arquivos originais)
