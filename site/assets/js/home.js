@@ -42,7 +42,7 @@
       return `<article class="lote ${cls}">
           <div class="lote__top"><span class="lote__nome">${esc(l.nome)}</span>${tag}</div>
           ${l.tipo ? `<p class="lote__tipo">${esc(l.tipo)}</p>` : ""}
-          <div class="lote__preco">${reais(l.preco)}${l.taxa ? `<small>${esc(l.taxa)}</small>` : ""}</div>
+          ${l.preco !== "" && l.preco != null ? `<div class="lote__preco">${reais(l.preco)}${l.taxa ? `<small>${esc(l.taxa)}</small>` : ""}</div>` : ""}
           ${st === "aberto" && aberto ? comprar("Comprar agora") : ""}
         </article>`;
     }).join("");
