@@ -66,14 +66,14 @@ window.BOOMBAY = {
   /* ---------------- VENDA DE INGRESSOS (Zig) ----------------
      Antes da abertura o site mostra a contagem regressiva; na hora certa
      os botões viram "Comprar ingresso" sozinhos (se o link acima estiver preenchido).
-     tipo (ex: "Meia-entrada · Social") só aparece depois da abertura das vendas.
+     tipo (ex: "Meia-entrada · Social") e preço só aparecem depois da abertura das vendas.
      status de cada lote: "aberto" (à venda) · "esgotado" · "breve" (ainda não abriu)
      preco em reais, só números (ex: 99.9); vazio ("") = não mostra o valor no site. taxa: texto curto, ex "+ taxa" (vazio = não aparece). */
   vendas: {
     abertura: "2026-12-23T12:00:00-03:00",     // 23/12 às 12h (Brasília)
     aberturaTexto: "23 de dezembro, às 12h",
     lotes: [
-      { nome: "Lote promocional", tipo: "Meia-entrada · Social", preco: "", taxa: "", status: "aberto" },
+      { nome: "Lote promocional", tipo: "Meia-entrada · Social", preco: 110, taxa: "", status: "aberto" },
     ],
   },
 
