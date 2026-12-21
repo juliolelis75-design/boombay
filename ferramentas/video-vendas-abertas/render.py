@@ -1,20 +1,18 @@
-"""Vídeo 'Vendas abertas' Boombay 18 Anos — 1080x1920, 30 fps, 20 s, sem áudio.
-Uso: python3 render.py video  |  python3 render.py quadros 0.3 1.0 3 10 19
+"""Vídeo 'Vendas abertas' Boombay 18 Anos — Stories 1080x1920, 30 fps, 30 s, sem áudio.
+Fundo: recortes dos aftermovies 2025 e 2026 (lista em recortes.txt, vídeos em origens/).
+Uso: python3 render.py fundo  |  python3 render.py video  |  python3 render.py quadros 0.3 1.0 3 10 19
 Requer: pip install pillow numpy  e  ffmpeg instalado.
 """
 import sys, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-import os, urllib.request
+import os
 AQUI = os.path.dirname(os.path.abspath(__file__)) + "/"
 LOGO = AQUI + "../../site/assets/img/logo.png"
-R2 = "https://pub-fe0d87bec7e547d7b4706730d6097a1c.r2.dev/fotos/"
-# fotos usadas (caminho no R2, tamanho -l)
-FOTOS = {"000": "17/phill-s/foto-1", "072": "16/phill-s/foto-1", "025": "17/gmzk-photo/gmzk4666",
-         "001": "17/phill-s/foto-34", "102": "16/phill-s/foto-931", "044": "17/revista-tribus/boombay26-0430-1",
-         "096": "16/phill-s/foto-745", "017": "17/gmzk-photo/gmzk2658", "002": "17/phill-s/foto-67",
-         "117": "16/phill-s/foto-1397", "088": "16/phill-s/foto-497", "097": "16/phill-s/foto-776", "074": "16/phill-s/foto-63"}
+# aftermovies em 4K (baixe do Drive e coloque na pasta origens/ com estes nomes)
+ORIGENS = {"2025": AQUI + "origens/am2025.mp4", "2026": AQUI + "origens/am2026.mp4"}
+FUNDO = AQUI + "cache/fundo.mp4"
 W, H, FPS, DUR = 1080, 1920, 30, 30.0
 CREME = (243, 222, 198)
 CREME_ESC = (214, 184, 158)
@@ -98,57 +96,48 @@ def mascara_escura():
     base = 0.62 * np.clip((y - 0.72) / 0.28, 0, 1) ** 1.3
     return np.clip(topo + base, 0, 0.75).astype(np.float32)
 
-# ---------------- cenas (fotos dos álbuns) ----------------
-# (arquivo, duração, zoom inicial, zoom final, foco horizontal 0..1)
-CENAS = [
-    ("000", 3.00, 1.32, 1.00, 0.50),   # aérea do palco — recua como drone
-    ("072", 1.25, 1.12, 1.03, 0.50),   # jatos de CO2
-    ("025", 1.25, 1.12, 1.03, 0.45),   # galera mãos pra cima
-    ("001", 1.25, 1.12, 1.03, 0.55),   # pista lotada
-    ("102", 1.25, 1.12, 1.03, 0.60),   # fogo à noite
-    ("044", 1.25, 1.12, 1.03, 0.50),   # laser verde
-    ("096", 1.25, 1.12, 1.03, 0.45),   # multidão de dia
-    ("017", 1.25, 1.12, 1.03, 0.50),   # palco à noite
-    ("002", 1.25, 1.12, 1.03, 0.50),   # DJ mãos pra cima
-    ("117", 1.25, 1.12, 1.03, 0.50),   # tenda com lasers
-    ("088", 1.25, 1.12, 1.03, 0.30),   # bandeira na galera
-    ("097", 1.25, 1.12, 1.03, 0.45),   # palco iluminado
-    ("074", 3.25, 1.00, 1.10, 0.50),   # final aberto
-]
-assert abs(sum(c[1] for c in CENAS) - DUR) < 1e-6
+# ---------------- fundo: recortes dos aftermovies ----------------
+# recortes.txt: "nº ano início fim" (segundos no aftermovie), somando DUR
+def recortes():
+    rs = [l.split() for l in open(AQUI + "recortes.txt") if l.strip()]
+    rs = [(n, ano, float(a), float(b)) for n, ano, a, b in rs]
+    assert abs(sum(b - a for _, _, a, b in rs) - DUR) < 1e-6, "recortes não somam a duração"
+    return rs
 
-_cache = {}
-def foto(nome):
-    if nome not in _cache:
-        arq = AQUI + f"cache/{nome}.webp"
-        if not os.path.exists(arq):
-            os.makedirs(AQUI + "cache", exist_ok=True)
-            req = urllib.request.Request(R2 + FOTOS[nome] + "-l.webp", headers={"User-Agent": "Mozilla/5.0 Chrome/124"})
-            open(arq, "wb").write(urllib.request.urlopen(req, timeout=60).read())
-        im = Image.open(arq).convert("RGB")
-        # tira a faixa de baixo, onde fica a marca d'água dos fotógrafos
-        _cache[nome] = im.crop((0, 0, im.width, int(im.height * 0.86)))
-    return _cache[nome]
+def montar_fundo():
+    """Corta cada trecho, recorta 9:16 no centro e junta tudo em cache/fundo.mp4."""
+    os.makedirs(AQUI + "cache", exist_ok=True)
+    partes, acum = [], 0.0
+    for n, ano, a, b in recortes():
+        q = round((acum + b - a) * FPS) - round(acum * FPS)
+        acum += b - a
+        arq = AQUI + f"cache/r{n}.mp4"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", ORIGENS[ano], "-an",
+                        "-vf", f"fps={FPS},crop=ih*9/16:ih,scale={W}:{H}:flags=lanczos,setsar=1", "-frames:v", str(q),
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", arq], check=True)
+        partes.append(arq)
+        print("recorte", n, q, "quadros")
+    lista = AQUI + "cache/lista.txt"
+    open(lista, "w").write("".join(f"file '{p}'\n" for p in partes))
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", FUNDO], check=True)
 
 def ease_out(x):
     return 1 - (1 - x) ** 3
 
-def fundo(t):
-    t0 = 0
-    for nome, d, z0, z1, fx in CENAS:
-        if t < t0 + d or nome == CENAS[-1][0]:
-            p = min(max((t - t0) / d, 0), 1)
-            z = z0 + (z1 - z0) * (ease_out(p) if nome != CENAS[-1][0] else p)
-            im = foto(nome)
-            # recorte vertical 9:16 dentro da foto
-            ch = im.height / z
-            cw = ch * W / H
-            cx = fx * im.width
-            cx = min(max(cx, cw / 2), im.width - cw / 2)
-            cy = im.height / 2
-            box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
-            return im.resize((W, H), Image.BICUBIC, box=box)
-        t0 += d
+def quadros_fundo():
+    """Lê o fundo quadro a quadro."""
+    ff = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", FUNDO, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    while True:
+        b = ff.stdout.read(W * H * 3)
+        if len(b) < W * H * 3:
+            break
+        yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    ff.wait()
+
+def fundo_em(t):
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t:.3f}", "-i", FUNDO, "-frames:v", "1",
+                        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout[:W * H * 3], np.uint8).reshape(H, W, 3)
 
 def grade(a, rng):
     a = a.astype(np.float32)
@@ -163,11 +152,11 @@ def grade(a, rng):
 ESC = mascara_escura()[..., None]
 CAMADAS = None
 
-def quadro(t, rng):
+def quadro(t, rng, base):
     global CAMADAS
     if CAMADAS is None:
         CAMADAS = camadas()
-    a = grade(np.array(fundo(t)), rng)
+    a = grade(base, rng)
     a = a * (1 - ESC)
     img = Image.fromarray(a.clip(0, 255).astype(np.uint8))
     # textos com entrada desfocado -> nítido
@@ -202,16 +191,22 @@ def quadro(t, rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(0)
+    if sys.argv[1] == "fundo" or not os.path.exists(FUNDO):
+        montar_fundo()
     if sys.argv[1] == "quadros":
         for ts in sys.argv[2:]:
-            Image.fromarray(quadro(float(ts), rng)).save(AQUI + f"q_{ts}.jpg", quality=90)
+            Image.fromarray(quadro(float(ts), rng, fundo_em(float(ts)))).save(AQUI + f"q_{ts}.jpg", quality=90)
             print("ok", ts)
-    else:
+    elif sys.argv[1] == "video":
         out = AQUI + "boombay-vendas-abertas.mp4"
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         n = int(DUR * FPS)
-        for i in range(n):
-            ff.stdin.write(quadro(i / FPS, rng).tobytes())
+        i = 0
+        for base in quadros_fundo():
+            if i >= n:
+                break
+            ff.stdin.write(quadro(i / FPS, rng, base).tobytes())
+            i += 1
         ff.stdin.close(); ff.wait()
-        print("vídeo:", out)
+        print("vídeo:", out, i, "quadros")
