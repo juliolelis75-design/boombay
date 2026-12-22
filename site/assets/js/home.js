@@ -50,8 +50,9 @@
         </article>`;
     }).join("");
 
-    $("#tk-cta").innerHTML = `<p>${I.shield}Venda oficial e segura pela Zig. Desconfie de links de outros sites.</p>`
-      + (aberto ? comprar("Comprar ingresso") : `<a class="btn btn--ghost" href="#novidades">${I.ticket}Avise-me na abertura</a>`);
+    // depois da abertura o botão do próprio lote já basta; antes, fica o "Avise-me"
+    $("#tk-cta").innerHTML = aberto ? "" : `<p>${I.shield}Venda oficial e segura pela Zig. Desconfie de links de outros sites.</p>`
+      + `<a class="btn btn--ghost" href="#novidades">${I.ticket}Avise-me na abertura</a>`;
   }
   renderIngressos();
 

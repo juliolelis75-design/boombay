@@ -749,6 +749,7 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .lotes--um .lote__preco { grid-area: preco; margin: 0; font-size: clamp(40px, 5vw, 64px); }
 .lotes--um .lote .btn { grid-area: btn; width: auto; padding-inline: 30px; }
 .tk__cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; padding: 20px 26px; border-radius: var(--radius); background: var(--bg-3); border: 1px solid var(--line); }
+.tk__cta:empty { display: none; }
 .tk__cta p { margin: 0; color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 10px; }
 .tk__cta p svg { width: 18px; height: 18px; color: var(--lime); flex: none; }
 .tk__cta .btn { padding-inline: 30px; }
