@@ -272,7 +272,8 @@
   const igs = (c) => [].concat(c.instagram || []).filter(Boolean);
   function renderCom(q = "") {
     const nq = norm(q).replace(/^@/, "");
-    const list = C.comissarios.filter((c) => !nq || norm(`${c.nome} ${igs(c).join(" ")}`).includes(nq));
+    const list = C.comissarios.filter((c) => !nq || norm(`${c.nome} ${igs(c).join(" ")}`).includes(nq))
+      .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" }));   // ordem alfabética
     $("#com-list").innerHTML = list.length ? list.map((c) => `<div class="item">
         <span class="item__badge">${esc(c.nome.split(" ").map((p) => p[0]).slice(0, 2).join(""))}</span>
         <div><div class="item__name">${esc(c.nome)}<span class="verified" title="Comissário autorizado">${I.check}</span></div>
