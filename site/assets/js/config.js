@@ -113,10 +113,26 @@ window.BOOMBAY = {
   excursoes: [],
 
   /* ---------------- COMISSÁRIOS AUTORIZADOS ----------------
-     instagram sem o @. O público pode buscar por nome, cidade ou @.
-     Enquanto a lista estiver vazia, a aba mostra "Lista em breve".
-     Ex: { nome: "Fulano de Tal", cidade: "Betim", instagram: "fulano", whatsapp: "5531999998888" } */
-  comissarios: [],
+     Aparecem no site só o nome, o @ e o botão de WhatsApp (o número fica só dentro do link).
+     instagram sem o @ (pode ser uma lista quando a pessoa tem mais de um). whatsapp com 55 + DDD.
+     O público pode buscar por nome ou @. Lista vazia = a aba mostra "Lista em breve".
+     Ex: { nome: "Fulano de Tal", instagram: "fulano", whatsapp: "5531999998888" } */
+  comissarios: [
+    { nome: "Bianca Alexandra Melo Santos", instagram: "_melobibi", whatsapp: "5531999150914" },
+    { nome: "Laura Faria", instagram: ["_lausf", "vizinhancaexcursoes"], whatsapp: "5531992966495" },
+    { nome: "Aline Franciara Barros Teodoro", instagram: "ainekozakmusic", whatsapp: "5531982180742" },
+    { nome: "Brunno Fonseca", instagram: "brunnf_", whatsapp: "5531997178020" },
+    { nome: "Rafael Leonardo Ferreira de Souza", instagram: "rafaelcebolitus", whatsapp: "5531993978709" },
+    { nome: "Cleonice Pereira dos Santos", instagram: "cleopsantos", whatsapp: "5531997238138" },
+    { nome: "Michael Douglas Gomes Brito", instagram: "md7djoficial", whatsapp: "5531982596595" },
+    { nome: "Matheus Lucas Silveira", instagram: "brotherstrip.exe", whatsapp: "5531995311085" },
+    { nome: "Brenda Nascimento de Souza", instagram: "brendaxix", whatsapp: "5531993938561" },
+    { nome: "Mateus Silva Lima", instagram: "mateusexcursoes", whatsapp: "5531992834051" },
+    { nome: "Manu Minerva", instagram: "", whatsapp: "5531987035140" },
+    { nome: "Gislayne Siqueira Silva", instagram: "gisiqsilva", whatsapp: "5531992420621" },
+    { nome: "Martha Terezinha Libânio Sander", instagram: "marthavaidevan", whatsapp: "5531999188821" },
+    { nome: "Ana Luiza Ribeiro Evangelista", instagram: "analuiza.r.e", whatsapp: "5531992803284" },
+  ],
 
   /* ---------------- PERGUNTAS FREQUENTES ---------------- */
   faq: [ // TODO revisar com a produção

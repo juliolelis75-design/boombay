@@ -387,6 +387,8 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .item__badge { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--bg-3); font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--gold); }
 .item__name { font-weight: 600; line-height: 1.2; }
 .item__meta { color: var(--muted); font-size: 14px; }
+.item__meta a { color: inherit; }
+.item__meta a:hover { color: var(--ink); text-decoration: underline; }
 .item__actions { display: flex; gap: 8px; }
 .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid var(--line); transition: background .3s, color .3s; }
 .icon-btn:hover { background: var(--gold); color: #120a00; }

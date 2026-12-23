@@ -269,20 +269,21 @@
   }
 
   /* ---------------- Comissários (com verificação) ---------------- */
+  const igs = (c) => [].concat(c.instagram || []).filter(Boolean);
   function renderCom(q = "") {
     const nq = norm(q).replace(/^@/, "");
-    const list = C.comissarios.filter((c) => !nq || norm(`${c.nome} ${c.cidade} ${c.instagram}`).includes(nq));
+    const list = C.comissarios.filter((c) => !nq || norm(`${c.nome} ${igs(c).join(" ")}`).includes(nq));
     $("#com-list").innerHTML = list.length ? list.map((c) => `<div class="item">
         <span class="item__badge">${esc(c.nome.split(" ").map((p) => p[0]).slice(0, 2).join(""))}</span>
         <div><div class="item__name">${esc(c.nome)}<span class="verified" title="Comissário autorizado">${I.check}</span></div>
-        <div class="item__meta">${esc(c.cidade)}${c.instagram ? " · @" + esc(c.instagram) : ""}</div></div>
-        ${actions(c, `Olá! Vi seu nome na lista de comissários da Boombay ${C.evento.edicao}. Quero comprar ingresso.`)}
+        <div class="item__meta">${igs(c).map((u) => `<a href="${igLink(u)}" target="_blank" rel="noopener">@${esc(u)}</a>`).join(" · ")}</div></div>
+        ${actions({ ...c, instagram: igs(c)[0] }, `Olá! Vi seu nome na lista de comissários da Boombay ${C.evento.edicao}. Quero comprar ingresso.`)}
       </div>`).join("") : "";
     const box = $("#com-verify");
     box.className = "verify-result";
     if (nq.length >= 3) {
-      const exact = C.comissarios.find((c) => norm(c.instagram) === nq || norm(c.nome) === nq);
-      if (exact) { box.classList.add("is-ok"); box.innerHTML = `<b>✓ Comissário autorizado.</b> ${esc(exact.nome)}${exact.instagram ? " (@" + esc(exact.instagram) + ")" : ""} faz parte da lista oficial.`; }
+      const exact = C.comissarios.find((c) => igs(c).some((u) => norm(u) === nq) || norm(c.nome) === nq);
+      if (exact) { box.classList.add("is-ok"); box.innerHTML = `<b>✓ Comissário autorizado.</b> ${esc(exact.nome)}${igs(exact).length ? " (" + igs(exact).map((u) => "@" + esc(u)).join(", ") + ")" : ""} faz parte da lista oficial.`; }
       else if (!list.length) { box.classList.add("is-bad"); box.innerHTML = `<b>Não encontrado na lista oficial.</b> Não compre com “${esc(q)}”. Em caso de dúvida, chame a produção pelo <a href="${C.contato.instagram}" target="_blank" rel="noopener" style="text-decoration:underline">Instagram</a>.`; }
     }
   }
