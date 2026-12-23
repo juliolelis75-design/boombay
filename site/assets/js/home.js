@@ -24,7 +24,7 @@
     }
     else { hb.href = "#ingressos"; hb.removeAttribute("target"); hb.innerHTML = `${I.ticket}Garanta seu ingresso`; }
 
-    const box = $("#ingressos"); if (!box) return;
+    const box = $("#p-ingressos"); if (!box) return;
     const dia = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long" }).format(eventDate);
     $("#tk-info").textContent = `${dia.charAt(0).toUpperCase() + dia.slice(1)}, ${C.evento.dataTexto} · Betim/MG`;
     $("#tk-status").innerHTML = aberto ? "<i></i>Vendas abertas" : antes ? `<i class="espera"></i>Abertura ${esc(diaMes)} · ${esc(hora)}` : `<i class="espera"></i>Ingressos em breve`;
@@ -165,7 +165,9 @@
     if (e.key === "Home") n = 0; if (e.key === "End") n = tabs.length - 1;
     if (n !== null) { e.preventDefault(); openTab(tabs[n].dataset.tab, true); }
   });
-  addEventListener("resize", () => movePill(tabs.find((t) => t.getAttribute("aria-selected") === "true")));
+  const pillNaAtual = () => movePill(tabs.find((t) => t.getAttribute("aria-selected") === "true"));
+  addEventListener("resize", pillNaAtual);
+  if (document.fonts) document.fonts.ready.then(pillNaAtual);   // a fonte muda a largura da aba
   $$("[data-open-tab]").forEach((a) => a.addEventListener("click", () => openTab(a.dataset.openTab)));
 
   function onPanel(name) {
@@ -349,12 +351,12 @@
   $("#aftermovie-more").innerHTML = C.videos.filter((x) => x !== v).map((x) => ytCard(x, "yt--sm")).join("");
 
   /* ---------------- Aba inicial (via link do rodapé ou #hash) ---------------- */
-  let first = "lineup";
+  let first = "ingressos";
   try { first = sessionStorage.getItem("bb-tab") || first; sessionStorage.removeItem("bb-tab"); } catch (e) {}
   const h = location.hash.replace("#", "");
   if (tabs.some((t) => t.dataset.tab === h)) first = h;
   openTab(first);
-  if (first !== "lineup" || h === "proxima" || h === "lineup") setTimeout(() => window.lenis ? lenis.scrollTo("#proxima", { offset: -80, immediate: true }) : $("#proxima").scrollIntoView(), 50);
+  if (first !== "ingressos" || h === "proxima" || h === "ingressos") setTimeout(() => window.lenis ? lenis.scrollTo("#proxima", { offset: -80, immediate: true }) : $("#proxima").scrollIntoView(), 50);
   addEventListener("hashchange", () => {
     const k = location.hash.slice(1);
     if (tabs.some((t) => t.dataset.tab === k)) { openTab(k); window.lenis ? lenis.scrollTo("#proxima", { offset: -80 }) : $("#proxima").scrollIntoView({ behavior: "smooth" }); }

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
   <link rel="preload" as="image" href="assets/img/edicoes/hero3.webp">
 </head>
 <body data-page="home">
@@ -80,29 +80,6 @@
   </div>
 
   <!-- ================= INGRESSOS (lotes em assets/js/config.js → vendas) ================= -->
-  <section class="section tk" id="ingressos">
-    <div class="tk__glow" aria-hidden="true"></div><div class="tk__glow tk__glow--2" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="tk__head">
-        <div>
-          <span class="eyebrow">Ingressos · Boombay <span data-bind="evento.edicao"></span></span>
-          <h2 class="h-lg" data-split style="margin-top:16px">Garanta o <span class="grad-text">seu</span></h2>
-          <p class="tk__info" id="tk-info"></p>
-        </div>
-        <span class="tk__live" id="tk-status"></span>
-      </div>
-      <div class="tk__bar" id="tk-bar" hidden>
-        <div class="cd" aria-live="off">
-          <span class="cd__lbl">Vendas abrem em</span>
-          <span class="cd__n"><span><b data-tk="d">00</b><small>DIAS</small></span><span><b data-tk="h">00</b><small>HRS</small></span><span><b data-tk="m">00</b><small>MIN</small></span><span><b data-tk="s">00</b><small>SEG</small></span></span>
-        </div>
-        <p class="tk__quando" id="tk-quando"></p>
-      </div>
-      <div class="lotes" id="tk-lotes"></div>
-      <div class="tk__cta" id="tk-cta"></div>
-    </div>
-  </section>
-
   <!-- ================= HUB DA PRÓXIMA EDIÇÃO ================= -->
   <section class="section hub" id="proxima">
     <div class="wrap">
@@ -111,20 +88,38 @@
           <span class="eyebrow">Boombay <span data-bind="evento.edicao"></span></span>
           <h2 class="h-lg" data-split style="margin-top:16px">Tudo sobre a <span class="grad-text">próxima</span> edição</h2>
         </div>
-        <p class="lead reveal">Lineup, cadastro de aniversariante, excursões e a lista oficial de comissários, tudo em um lugar só.</p>
+        <p class="lead reveal">Ingressos, lineup, comissários oficiais, excursões e cadastro de aniversariante, tudo em um lugar só.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Próxima edição">
         <span class="tabs__pill" aria-hidden="true"></span>
-        <button class="tab" role="tab" id="tab-lineup" aria-controls="p-lineup" aria-selected="true" data-tab="lineup">Lineup</button>
-        <button class="tab" role="tab" id="tab-aniversario" aria-controls="p-aniversario" aria-selected="false" tabindex="-1" data-tab="aniversario">Aniversariantes</button>
-        <button class="tab" role="tab" id="tab-excursoes" aria-controls="p-excursoes" aria-selected="false" tabindex="-1" data-tab="excursoes">Excursões</button>
+        <button class="tab" role="tab" id="tab-ingressos" aria-controls="p-ingressos" aria-selected="true" data-tab="ingressos">Ingressos</button>
+        <button class="tab" role="tab" id="tab-lineup" aria-controls="p-lineup" aria-selected="false" tabindex="-1" data-tab="lineup">Lineup</button>
         <button class="tab" role="tab" id="tab-comissarios" aria-controls="p-comissarios" aria-selected="false" tabindex="-1" data-tab="comissarios">Comissários</button>
+        <button class="tab" role="tab" id="tab-excursoes" aria-controls="p-excursoes" aria-selected="false" tabindex="-1" data-tab="excursoes">Excursões</button>
+        <button class="tab" role="tab" id="tab-aniversario" aria-controls="p-aniversario" aria-selected="false" tabindex="-1" data-tab="aniversario">Aniversariantes</button>
         <button class="tab" role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" tabindex="-1" data-tab="info">Info &amp; local</button>
       </div>
 
+      <!-- INGRESSOS -->
+      <div class="panel tk" role="tabpanel" id="p-ingressos" aria-labelledby="tab-ingressos">
+        <div class="tk__head">
+          <p class="tk__info" id="tk-info"></p>
+          <span class="tk__live" id="tk-status"></span>
+        </div>
+        <div class="tk__bar" id="tk-bar" hidden>
+          <div class="cd" aria-live="off">
+            <span class="cd__lbl">Vendas abrem em</span>
+            <span class="cd__n"><span><b data-tk="d">00</b><small>DIAS</small></span><span><b data-tk="h">00</b><small>HRS</small></span><span><b data-tk="m">00</b><small>MIN</small></span><span><b data-tk="s">00</b><small>SEG</small></span></span>
+          </div>
+          <p class="tk__quando" id="tk-quando"></p>
+        </div>
+        <div class="lotes" id="tk-lotes"></div>
+        <div class="tk__cta" id="tk-cta"></div>
+      </div>
+
       <!-- LINEUP -->
-      <div class="panel" role="tabpanel" id="p-lineup" aria-labelledby="tab-lineup">
+      <div class="panel" role="tabpanel" id="p-lineup" aria-labelledby="tab-lineup" hidden>
         <div class="lineup" id="lineup-list"></div>
         <div class="lineup__float" aria-hidden="true"><img alt=""></div>
       </div>
@@ -317,11 +312,11 @@
 
 </main>
 
-<script src="assets/js/config.js?v=26"></script>
+<script src="assets/js/config.js?v=27"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js?v=26" defer></script>
-<script src="assets/js/main.js?v=26" defer></script>
+<script src="assets/js/home.js?v=27" defer></script>
+<script src="assets/js/main.js?v=27" defer></script>
 </body>
 </html>

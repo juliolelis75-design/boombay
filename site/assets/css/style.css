@@ -709,11 +709,11 @@ body.menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 40px) 40px);
 .reels__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--grad, linear-gradient(90deg, var(--gold), var(--pink))); transition: width .2s linear; }
 
 /* ---------------- Ingressos (lotes da Zig) ---------------- */
-.tk { position: relative; overflow: hidden; isolation: isolate; }
+.tk { position: relative; }
 .tk__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,61,203,.22), transparent); filter: blur(20px); z-index: -1; pointer-events: none; }
 .tk__glow--2 { inset: auto auto -30% -20%; background: radial-gradient(closest-side, rgba(255,194,26,.14), transparent); }
-.tk__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-bottom: 34px; }
-.tk__info { color: var(--muted); margin: 14px 0 0; font-size: 17px; }
+.tk__head { display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; margin-bottom: 24px; }
+.tk__info { color: var(--muted); margin: 0; font-size: 17px; }
 .tk__live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
 .tk__live i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: tkPulse 1.8s infinite; }
 .tk__live i.espera { background: var(--gold); animation: none; }
